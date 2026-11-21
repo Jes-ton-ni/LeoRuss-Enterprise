@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" role="img" aria-label="Swimming pool LED lights">
+  <defs>
+    <radialGradient id="glow-b" cx="35%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#FFD229"/>
+      <stop offset="0.5" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#FFB84D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-p" cx="40%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#B8E3F8"/>
+      <stop offset="0.6" stop-color="#5AC2F0"/>
+      <stop offset="1" stop-color="#398ACB"/>
+    </radialGradient>
+  </defs>
+  <rect width="280" height="180" fill="#132835" rx="10"/>
+  <rect x="50" y="100" width="180" height="60" rx="6" fill="#0E4056"/>
+  <circle cx="90" cy="110" r="16" fill="url(#glow-b)"/>
+  <circle cx="90" cy="110" r="8" fill="#FFD229"/>
+  <circle cx="160" cy="115" r="14" fill="url(#glow-p)"/>
+  <circle cx="160" cy="115" r="7" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="58" y="132" width="6" height="4" rx="2" fill="#7FD6F2"/>
+  <rect x="168" y="137" width="6" height="4" rx="2" fill="#FFD229"/>
+  <rect x="58" y="124" width="130" height="8" rx="3" fill="#074E5B"/>
+</svg>

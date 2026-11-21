@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="Swimming pool">
+  <defs>
+    <linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4BA4D5"/>
+      <stop offset="1" stop-color="#07558D"/>
+    </linearGradient>
+    <linearGradient id="water-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8E3F8"/>
+      <stop offset="0.55" stop-color="#7FD6F2"/>
+      <stop offset="1" stop-color="#398ACB"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#sky-g)"/>
+  <circle cx="130" cy="72" r="44" fill="#FFE6A8"/>
+  <path d="M0 330 Q800 310 800 190 L800 360 Z" fill="#053A58" opacity="0.6"/>
+  <rect x="60" y="205" width="680" height="140" rx="8" fill="url(#water-g)" stroke="#07558D" stroke-width="3"/>
+  <circle cx="660" cy="288" r="10" fill="#FFD229"/>
+  <path d="M60 210 C120 198, 180 208, 240 203" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

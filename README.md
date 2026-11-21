@@ -1,0 +1,72 @@
+# Leoruss Enterprise — Official Website
+
+A modern, responsive, professional e-commerce style business website for **Leoruss Enterprise**, your one-stop shop for swimming pool chemicals, equipment, accessories, lighting and fittings.
+
+> Note: the original promotional banner attachment is no longer available, so imagery uses SVG placeholders generated with the brand colors (`#398ACB`, `#07558D`, `#B8E3F8`, `#FFFFFF`, `#F4F8FB`, `#FFD229`). Swap in real photos when you have them.
+
+## Pages
+
+| File | Description |
+| --- | --- |
+| `index.html` | Home page — sticky navigation, hero, product categories, featured products, about, services, why choose us, contact, footer |
+| `products.html` | All products — category filter bar, search, product cards, product gallery, product details modal |
+| `about.html` | About Us — company introduction, commitments, customer satisfaction |
+| `services.html` | Services and solutions offered by the business |
+| `contact.html` | Contact information cards and inquiry form (mailto fallback) |
+
+## Features
+
+- **Responsive navigation menu** — sticky nav on desktop, slide-out drawer on mobile
+- **Smooth scrolling** between sections
+- **Product category filtering** (Pool Chemicals, LED Pool Lights, Pool Cleaning, Pool Equipment, Pool Fittings)
+- **Product search** by name, category or description
+- **Product details modal** showing full product details
+- **Responsive image gallery** with lightbox on the products page
+- **Facebook & email contact** — inquiries via Facebook page links or email
+- **Email inquiry** — via `mailto:leorussbuilders2022@gmail.com`
+- **Back-to-top button**
+- **Scroll animations** (fade-in on reveal)
+- **Mobile-friendly contact buttons** (stacked)
+- **Footer year** updated automatically
+
+## Product data
+
+Products live in `js/products.js` (`PRODUCTS` array). Each entry has: `id`, `name`, `category`, `description`, `image` and `featured` (show in the homepage featured section). Add, edit or remove entries there.
+
+## Brand colors
+
+- Primary Blue `#398ACB`, Deep Blue `#07558D`, Light Blue `#B8E3F8`
+- White `#FFFFFF`, Light Gray `#F4F8FB`, Accent Yellow `#FFD229`
+
+Fonts: Poppins (headings), Inter (body), via Google Fonts.
+
+## Deployment to GitHub Pages
+
+1. Create a GitHub repository (or use an existing one).
+2. Upload or copy this entire folder (`index.html`, `about.html`, `products.html`, `contact.html`, `services.html`, `css/`, `js/`, `assets/`, `README.md`) into the repository root.
+3. On GitHub → Settings → Pages, enable GitHub Pages for the repository (branch `main` or `master`).
+4. The site will be available at `https://<your-user>.github.io/<repo-name>/` (or the custom domain you set).
+
+The website is 100% static: no build step, no backend, no server configuration. Relative paths are used throughout so it works under a GitHub project subdirectory.
+
+## Local preview
+
+- Open `index.html` directly in a browser, or
+- Use any static server, e.g. VS Code's *Live Server* extension → "Live Preview" on `index.html`.
+
+## Assets to replace later
+
+- `assets/images/logo.svg` — Leoruss Enterprise logo (full lockup with wordmark)
+- `assets/images/logo-icon.svg` — logo mark used in the navbar, drawer and footer
+- `assets/images/hero-pool.svg` — hero pool image (two-column layout uses `hero-pool.svg` + 3 product images)
+- `assets/images/products/*.svg` — pool chemicals, LED lights, cleaning accessories, equipment, fittings product images
+- `assets/images/categories/*.svg` — the 5 category banner images
+
+## Contact
+
+- Phone: `09435487503`
+- Address: Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur
+- Facebook: Leoruss Builders / LeorussEnterprise LE (https://www.facebook.com/leoruss.enterprise)
+- Email: `leorussbuilders2022@gmail.com`
+
+Edit `index.html` (contact section + footer), `about.html`, `services.html` and `contact.html` placeholder texts as needed (marked `TBD`).

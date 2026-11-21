@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" role="img" aria-label="Pool fittings">
+  <rect width="280" height="140" fill="#B8E3F8" rx="10"/>
+  <path d="M52 40 L52 60 L74 72 L52 84 L30 72 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <circle cx="74" cy="66" r="3" fill="#FFD229"/>
+  <rect x="120" y="58" width="40" height="60" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="170" y="24" width="32" height="56" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <text x="40" y="117" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="800" fill="#07558D">POOL FITTINGS</text>
+  <text x="40" y="134" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">PVC unions, elbows, flanges</text>
+</svg>

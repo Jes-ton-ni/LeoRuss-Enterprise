@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Leoruss Enterprise – Pool Chemicals, Equipment &amp; Fittings</title>
+<meta name="description" content="Browse Leoruss Enterprise products: swimming pool chemicals, LED pool lights, pool cleaning accessories, pool equipment and fittings. Inquire via email or Facebook.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<noscript><style>[data-reveal]{opacity:1!important}</style></noscript>
+<script defer src="js/products.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <a href="index.html" class="nav-left nav-logo" aria-label="Leoruss Enterprise home page">
+    <img src="assets/images/logo-icon.svg" alt="Leoruss Enterprise logo" class="logo-img">
+    <span class="nav-brand">Leoruss Enterprise</span>
+  </a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle main menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <nav class="nav-menu" id="nav-menu">
+    <button class="nav-close" id="nav-close" type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    <a href="index.html" class="drawer-brand" aria-label="Leoruss Enterprise"><img src="assets/images/logo-icon.svg" alt="Leoruss Enterprise" class="drawer-brand-img"> Leoruss Enterprise</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="products.html" class="btn btn-yellow" id="shop-btn"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+</header>
+
+<section class="page-header">
+  <p class="page-header-tag">All You Need for a Perfect Swimming Pool</p>
+  <h1 class="page-header-title">Our Products</h1>
+  <p class="page-header-desc">Discover chemicals, equipment, accessories, lighting, and fittings for your swimming pool.</p>
+</section>
+
+<section class="section" id="product-controls">
+  <div id="filter-bar" class="filter-bar">
+    <button class="filter-btn active" data-category-filter="all"><i class="fas fa-th"></i> All</button>
+    <button class="filter-btn" data-category-filter="pool-chemicals"><i class="fas fa-flask"></i> Pool Chemicals</button>
+    <button class="filter-btn" data-category-filter="led-pool-lights"><i class="fas fa-lightbulb"></i> LED Pool Lights</button>
+    <button class="filter-btn" data-category-filter="pool-cleaning"><i class="fas fa-broom"></i> Pool Cleaning</button>
+    <button class="filter-btn" data-category-filter="pool-equipment"><i class="fas fa-wrench"></i> Pool Equipment</button>
+    <button class="filter-btn" data-category-filter="pool-fittings"><i class="fas fa-link"></i> Pool Fittings</button>
+  </div>
+  <div class="product-search">
+    <i class="fas fa-search"></i>
+    <input type="search" id="product-search" placeholder="Search products..." aria-label="Search products">
+  </div>
+</section>
+
+<section class="section featured product-page" id="product-list" data-reveal>
+  <div class="product-grid page-grid" id="product-grid"></div>
+</section>
+
+<section class="section gallery-wrap" id="product-gallery-section" data-reveal>
+  <div class="section-head">
+    <h2 class="section-title">Product Gallery</h2>
+  </div>
+  <div class="gallery-grid" id="product-gallery"></div>
+</section>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<footer class="footer" id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="assets/images/logo-icon.svg" alt="Leoruss Enterprise" class="footer-logo-img"> Leoruss Enterprise</a>
+      <p class="footer-desc">We are Leoruss Enterprise, a one-stop shop for swimming pool chemicals, equipment, accessories, lighting, and fittings.</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/leoruss.enterprise" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="mailto:leorussbuilders2022@gmail.com" class="footer-social" aria-label="Email us"><i class="fas fa-envelope"></i></a>
+        <a href="tel:09435487503" class="footer-social" aria-label="Call us"><i class="fas fa-phone-volume"></i></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Footer navigation">
+      <h3 class="footer-heading">Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Product categories">
+      <h3 class="footer-heading">Categories</h3>
+      <ul class="footer-cats">
+        <li><a href="products.html">Pool Chemicals</a></li>
+        <li><a href="products.html">LED Pool Lights</a></li>
+        <li><a href="products.html">Pool Cleaning</a></li>
+        <li><a href="products.html">Pool Equipment</a></li>
+        <li><a href="products.html">Pool Fittings</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col footer-col-contact">
+      <h3 class="footer-heading">Get in Touch</h3>
+      <ul class="footer-contact">
+        <li><i class="fas fa-phone-volume"></i> <a href="tel:09435487503">0943 548 7503</a></li>
+        <li><i class="fas fa-envelope"></i> <a href="mailto:leorussbuilders2022@gmail.com">leorussbuilders2022@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i> <span>Door 3, LF Bldg II, Concepcion Peña, Naga City, Camarines Sur</span></li>
+        <li><i class="fab fa-facebook-f"></i> <a href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">Leoruss Builders / LeorussEnterprise LE</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">&copy; <span id="current-year">2026</span> Leoruss Enterprise. All rights reserved.</p>
+    <p class="footer-note">Product inquiries and orders are handled via Facebook or email.</p>
+  </div>
+</footer>
+
+</body>
+</html>
