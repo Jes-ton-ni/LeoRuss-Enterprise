@@ -1,5 +1,5 @@
 /* ===========================================================
-   Leoruss Enterprise — js/contact.js
+   Leoruss Water Treatment and Supply Services — js/contact.js
    Contact page: validation and mailto fallback for the contact
    form. No backend: submitting opens the user's email client
    with a pre-filled message to leorussbuilders2022@gmail.com.
@@ -32,7 +32,7 @@ function initContactForm() {
       return;
     }
 
-    const subjectText = 'Leoruss Enterprise – Inquiry' + (subject ? ': ' + subject : '');
+    const subjectText = 'Leoruss Water Treatment and Supply Services – Inquiry' + (subject ? ': ' + subject : '');
     const body = [
       'Name: ' + name,
       'Phone: ' + (phone || '(not provided)'),
@@ -42,7 +42,7 @@ function initContactForm() {
       message,
       '',
       '—',
-      'Message sent via the Leoruss Enterprise website.'
+      'Message sent via the Leoruss Water Treatment and Supply Services website.'
     ].join('\n');
 
     const mailto = 'mailto:' + CONTACT_EMAIL +

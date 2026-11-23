@@ -1,20 +1,21 @@
 /* ===========================================================
-   Leoruss Enterprise — responsive.css
+   Leoruss Water Treatment and Supply Services — responsive.css
    Mobile & tablet adjustments:
      - ≤900px: mobile nav drawer, hero stacking, grid reflow
      - ≤640px: single-column layouts, contact buttons stacked
    =========================================================== */
 
-@media (max-width: 1024px) {
-  .nav-brand { font-size: 1rem; white-space: nowrap; }
-}
-
 @media (max-width: 900px) {
-  :root { --nav-height: 64px; }
+  :root {
+    --nav-height: 64px;
+    --section-space: 28px;
+    --section-heading-gap: 24px;
+    --grid-gap: 16px;
+  }
 
-  .navbar { height: var(--nav-height); padding: 0 16px; }
+  .nav-logo img { width: min(230px, calc(100vw - 88px)); }
   .nav-toggle { display: block; }
-  .navbar.open #nav-toggle { display: none; }
+  .navbar.open #nav-toggle { visibility: hidden; }
 
   .nav-menu {
     position: fixed;
@@ -24,8 +25,9 @@
     width: min(88vw, 320px);
     flex-direction: column;
     align-items: stretch;
-    padding: 30px 20px 40px;
+    padding: 24px var(--page-gutter) 32px;
     gap: 4px;
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.92);
     -webkit-backdrop-filter: blur(22px);
     backdrop-filter: blur(22px);
@@ -57,16 +59,19 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 6px 0 18px;
+    margin: 8px 0 16px;
     color: var(--text);
     font-size: 1.15rem;
     font-weight: 700;
   }
-  .drawer-brand img { height: 30px; }
+  .drawer-brand img {
+    width: min(100%, 250px);
+    height: auto;
+  }
 
   .nav-links { flex-direction: column; align-items: stretch; }
   .nav-links a {
-    padding: 15px 12px;
+    padding: 12px;
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--text);
@@ -76,7 +81,7 @@
   .nav-links a:hover { color: var(--text); }
   .nav-links a.active { color: var(--primary); }
   .nav-links a.active::after { bottom: 8px; }
-  #shop-btn { margin-top: 18px; width: 100%; justify-content: center; }
+  #shop-btn { margin-top: 16px; width: 100%; justify-content: center; }
 
   /* Staggered entrance animation for drawer contents */
   .nav-close,
@@ -106,7 +111,7 @@
   .navbar.open .nav-overlay { display: block; }
 
   /* Hero */
-  .hero { padding: 44px 20px; min-height: auto; }
+  .hero { padding-block: 40px; min-height: auto; }
   .hero-inner { grid-template-columns: 1fr; gap: 32px; }
   .hero-title { font-size: 2.5rem; }
   .hero-sub { font-size: 1.05rem; }
@@ -115,33 +120,33 @@
   .hero-prod-img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: cover; border-radius: 14px; }
 
   /* Grids reflow */
-  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .services-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .why-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .contact-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  :is(.category-grid, .product-grid, .services-grid, .why-grid, .contact-cards, .footer-top) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-grid, .about-page-grid { gap: 32px; }
+  .footer-top { gap: 32px 24px; }
   .footer-brand { max-width: none; }
 }
 
 @media (max-width: 640px) {
+  :root {
+    --section-space: 24px;
+    --card-padding: 16px;
+    --panel-padding: 20px;
+  }
+
   /* Pages */
-  .page-header { padding: 64px 0 28px; }
   .page-header-title { font-size: 2.15rem; }
   .section-title { font-size: 2.15rem; }
   .section-sub { font-size: 0.85rem; }
   .page-header-desc { font-size: 0.95rem; }
 
   /* Single-column grids */
-  .category-grid { grid-template-columns: 1fr; gap: 16px; }
-  .product-grid { grid-template-columns: 1fr; gap: 16px; }
-  .services-grid { grid-template-columns: 1fr; gap: 14px; }
-  .why-grid { grid-template-columns: 1fr; gap: 14px; }
-  .contact-cards { grid-template-columns: 1fr; gap: 14px; }
-  .contact-page-cards { grid-template-columns: 1fr; gap: 14px; }
-  .about-grid { grid-template-columns: 1fr; gap: 24px; }
-  .about-page-grid { grid-template-columns: 1fr; gap: 32px; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 30px 24px; padding: 48px 0 32px; }
+  :is(.category-grid, .product-grid, .services-grid, .why-grid, .contact-cards, .contact-page-cards, .about-grid, .about-page-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-grid, .about-page-grid { gap: 24px; }
+  .footer-top { padding-block: 40px 24px; }
   .footer-brand { grid-column: 1 / -1; max-width: none; }
   .footer-col-contact { grid-column: 1 / -1; }
   .footer-heading { margin-bottom: 12px; padding-bottom: 8px; font-size: 0.9rem; }
@@ -149,36 +154,35 @@
   .footer-links a, .footer-cats a { padding: 4px 0; }
   .footer-contact { gap: 10px; }
   .footer .footer-social { width: 42px; height: 42px; }
-  .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 20px 0 24px; }
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 
   /* Products page controls */
-  .filter-bar { margin: 40px 0 16px; gap: 10px; }
-  .filter-btn { padding: 10px 14px; font-size: 0.82rem; }
-  .product-search { margin: 36px 0 16px; }
+  .filter-btn { padding: 8px 12px; font-size: 0.82rem; }
 
   /* Gallery */
-  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 8px 20px 32px; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 144px), 1fr)); }
 
   /* About page */
-  .about-page-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-page-img { height: 220px; }
-  .why-choose-us-inner { padding: 24px 20px; }
+  .about-page-img img { height: 220px; }
+
+  /* Why choose us: compact icon-and-label rows on phones */
+  .why-choose .section-title { font-size: clamp(1.375rem, 5vw, 1.875rem); }
+  .why-grid { gap: 12px; }
+  .why-item { flex-direction: row; align-items: center; }
+  .why-item i { flex: 0 0 24px; font-size: 1.25rem; text-align: center; }
 
   /* About (home) */
   .about-desc { font-size: 0.9rem; }
 
   /* Contact page form */
-  .contact-form { padding: 24px 20px; }
   .contact-form-actions { flex-direction: column; }
-  .contact-form-actions .btn { width: 100%; justify-content: center; }
+  .contact-form-actions .btn { width: 100%; white-space: normal; text-align: center; }
 
   /* Contact page cards */
   .contact-page-card { flex-direction: column; align-items: flex-start; }
-  .contact-page-card .contact-page-label { margin-top: 6px; }
 
   /* Home contact */
-  .contact-actions { flex-direction: column; width: 100%; }
-  .contact-card { padding: 16px 18px; }
+  .contact-actions { flex-direction: column; }
 
   /* Floating helpers */
   .back-to-top { right: 16px; bottom: 74px; }
@@ -192,22 +196,19 @@
   .category-card img { height: 150px; }
 
   /* Hero */
-  .hero { padding: 36px 20px; }
+  .hero { padding-block: 32px; }
   .hero-title { font-size: 2rem; }
-  .hero-sub { font-size: 0.95rem; margin-bottom: 22px; }
-  .hero-ctas { flex-direction: column; gap: 10px; }
-  .hero-ctas .btn { width: 100%; }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; white-space: normal; text-align: center; }
   .hero-prod-stack { gap: 8px; }
   .hero-prod-img { border-radius: 10px; }
-
-  /* Section spacing */
-  .section { padding: 56px 0; }
 }
 
 @media (max-width: 420px) {
-  .navbar { padding: 0 12px; }
   .nav-menu { width: 82%; }
-  .nav-brand { font-size: 0.95rem; }
   .page-header-title { font-size: 1.85rem; }
   .hero-title { font-size: 1.7rem; }
-})
+  .product-modal-body { grid-template-columns: minmax(0, 1fr); }
+  .product-modal-img { height: 180px; min-height: 0; }
+}

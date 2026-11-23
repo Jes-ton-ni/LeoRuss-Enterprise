@@ -1,5 +1,5 @@
 /* ===========================================================
-   Leoruss Enterprise — js/main.js
+   Leoruss Water Treatment and Supply Services — js/main.js
    Shared frontend behaviors:
      - Sticky navigation (mobile drawer + overlay)
      - Smooth scrolling between sections
@@ -79,9 +79,18 @@ function initScrollAnimations() {
 function initBackToTop() {
   const button = document.getElementById('back-to-top');
   if (!button) return;
+  const footer = document.getElementById('footer');
+  let footerVisible = false;
   const update = () => {
-    button.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    button.style.display = window.scrollY > 300 && !footerVisible ? 'flex' : 'none';
   };
+  if (footer && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      footerVisible = entries[0].isIntersecting;
+      update();
+    }, { threshold: 0.05 });
+    observer.observe(footer);
+  }
   window.addEventListener('scroll', update);
   update();
   button.addEventListener('click', () => {

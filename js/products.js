@@ -1,5 +1,5 @@
 /* ===========================================================
-   Leoruss Enterprise — js/products.js
+   Leoruss Water Treatment and Supply Services — js/products.js
    Product and category data, product cards, product details
    modal, category filters and product search.
 
@@ -207,7 +207,7 @@ function renderImageGallery(containerId) {
     '</div>'
   ].join('')).join('');
   container.querySelectorAll('.gallery-item').forEach(item => {
-    const open = () => openLightbox(Number(item.dataset.index));
+    const open = () => openLightbox(Number(item.dataset.index), item);
     item.addEventListener('click', open);
     item.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
@@ -216,42 +216,57 @@ function renderImageGallery(containerId) {
 }
 
 let lightboxOverlay = null;
+let lightboxTrigger = null;
 
-function closeLightbox() {
-  if (lightboxOverlay) {
-    lightboxOverlay.remove();
-    lightboxOverlay = null;
+function handleLightboxKey(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeLightbox();
+  } else if (event.key === 'Tab') {
+    event.preventDefault();
+    lightboxOverlay.querySelector('.lightbox-close').focus();
   }
 }
 
-function openLightbox(index) {
-  closeLightbox();
+function closeLightbox() {
+  if (!lightboxOverlay) return;
+  document.removeEventListener('keydown', handleLightboxKey);
+  lightboxOverlay.remove();
+  lightboxOverlay = null;
+  lightboxTrigger?.focus({ preventScroll: true });
+  lightboxTrigger = null;
+}
+
+function openLightbox(index, trigger) {
   const images = getGalleryImages();
   if (!images[index]) return;
+  closeLightbox();
   const overlay = document.createElement('div');
-  overlay.className = 'lightbox';
+  overlay.className = 'lightbox open';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Product image preview');
   overlay.innerHTML = [
+    '<button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>',
     '<div class="lightbox-content">',
       '<img src="' + images[index] + '" alt="Pool product image ' + (index + 1) + '">',
-      '<div class="lightbox-caption">Product image</div>',
-    '</div>'
+    '</div>',
+    '<div class="lightbox-caption">Product image</div>'
   ].join('');
-  overlay.dataset.index = String(index);
+  const image = overlay.querySelector('img');
+  const fitImage = () => {
+    if (image.naturalHeight) {
+      overlay.style.setProperty('--image-ratio', image.naturalWidth / image.naturalHeight);
+    }
+  };
+  image.addEventListener('load', fitImage, { once: true });
+  fitImage();
   overlay.addEventListener('click', e => { if (e.target === overlay) closeLightbox(); });
-  overlay.querySelectorAll('.lightbox-close, .lightbox-prev, .lightbox-next').forEach(el => {
-    el.addEventListener('click', () => {
-      if (el.classList.contains('lightbox-prev')) {
-        openLightbox((Number(overlay.dataset.index) - 1 + images.length) % images.length);
-      } else if (el.classList.contains('lightbox-next')) {
-        openLightbox((Number(overlay.dataset.index) + 1) % images.length);
-      } else {
-        closeLightbox();
-      }
-    });
-  });
-  document.addEventListener('keydown', function onKey(e) {
-    if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); closeLightbox(); }
-  });
+  const closeButton = overlay.querySelector('.lightbox-close');
+  closeButton.addEventListener('click', closeLightbox);
+  lightboxOverlay = overlay;
+  lightboxTrigger = trigger;
+  document.addEventListener('keydown', handleLightboxKey);
   document.body.appendChild(overlay);
-  setTimeout(() => overlay.classList.add('open'), 20);
+  closeButton.focus({ preventScroll: true });
 }

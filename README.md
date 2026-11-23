@@ -1,6 +1,6 @@
-# Leoruss Enterprise — Official Website
+# Leoruss Water Treatment and Supply Services — Official Website
 
-A modern, responsive, professional e-commerce style business website for **Leoruss Enterprise**, your one-stop shop for swimming pool chemicals, equipment, accessories, lighting and fittings.
+A modern, responsive, professional e-commerce style business website for **Leoruss Water Treatment and Supply Services**, your one-stop shop for swimming pool chemicals, equipment, accessories, lighting and fittings.
 
 > Note: the original promotional banner attachment is no longer available, so imagery uses SVG placeholders generated with the brand colors (`#398ACB`, `#07558D`, `#B8E3F8`, `#FFFFFF`, `#F4F8FB`, `#FFD229`). Swap in real photos when you have them.
 
@@ -56,8 +56,10 @@ The website is 100% static: no build step, no backend, no server configuration. 
 
 ## Assets to replace later
 
-- `assets/images/logo.svg` — Leoruss Enterprise logo (full lockup with wordmark)
-- `assets/images/logo-icon.svg` — logo mark used in the navbar, drawer and footer
+- `assets/images/logo.svg` — horizontal Leoruss logo used in the header, drawer and footer
+- `assets/images/logo-mark.svg` — standalone vector icon
+- `assets/images/logo.jpg` — original artwork used as the vector reference
+- `assets/images/logo.svg` — legacy logo lockup (unused)
 - `assets/images/hero-pool.svg` — hero pool image (two-column layout uses `hero-pool.svg` + 3 product images)
 - `assets/images/products/*.svg` — pool chemicals, LED lights, cleaning accessories, equipment, fittings product images
 - `assets/images/categories/*.svg` — the 5 category banner images
