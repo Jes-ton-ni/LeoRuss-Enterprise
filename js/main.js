@@ -9,6 +9,14 @@
      - Footer copyright year
    =========================================================== */
 
+const pageScrollLocks = new Set();
+
+function setPageScrollLocked(source, locked) {
+  if (locked) pageScrollLocks.add(source);
+  else pageScrollLocks.delete(source);
+  document.documentElement.classList.toggle('page-scroll-locked', pageScrollLocks.size > 0);
+}
+
 function initNav() {
   const navbar = document.getElementById('navbar');
   const toggle = document.getElementById('nav-toggle');
@@ -24,12 +32,14 @@ function initNav() {
     if (!mobile.matches) return;
     menu.inert = false;
     navbar.classList.add('open');
+    setPageScrollLocked('nav', true);
     toggle.setAttribute('aria-expanded', 'true');
     navClose.focus({ preventScroll: true });
   };
   const closeMenu = () => {
     const wasOpen = navbar.classList.contains('open');
     navbar.classList.remove('open');
+    setPageScrollLocked('nav', false);
     toggle.setAttribute('aria-expanded', 'false');
     menu.inert = mobile.matches;
     if (wasOpen && mobile.matches) toggle.focus({ preventScroll: true });

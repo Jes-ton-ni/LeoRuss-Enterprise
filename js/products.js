@@ -181,6 +181,7 @@ function openProductModal(productId) {
   overlay.addEventListener('click', e => { if (e.target === overlay) closeProductModal(); });
   overlay.querySelector('.product-modal-close').addEventListener('click', closeProductModal);
   productModalOverlay = overlay;
+  setPageScrollLocked('product-modal', true);
   setTimeout(() => overlay.classList.add('open'), 20);
 }
 
@@ -188,6 +189,7 @@ function closeProductModal() {
   if (productModalOverlay) {
     productModalOverlay.remove();
     productModalOverlay = null;
+    setPageScrollLocked('product-modal', false);
   }
 }
 
@@ -233,6 +235,7 @@ function closeLightbox() {
   document.removeEventListener('keydown', handleLightboxKey);
   lightboxOverlay.remove();
   lightboxOverlay = null;
+  setPageScrollLocked('lightbox', false);
   lightboxTrigger?.focus({ preventScroll: true });
   lightboxTrigger = null;
 }
@@ -268,5 +271,6 @@ function openLightbox(index, trigger) {
   lightboxTrigger = trigger;
   document.addEventListener('keydown', handleLightboxKey);
   document.body.appendChild(overlay);
+  setPageScrollLocked('lightbox', true);
   closeButton.focus({ preventScroll: true });
 }

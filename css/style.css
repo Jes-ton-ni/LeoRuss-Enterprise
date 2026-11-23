@@ -34,7 +34,8 @@
 
 /* ---------------- Reset & base ---------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + var(--page-gutter)); overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + var(--page-gutter)); overflow-x: clip; scrollbar-gutter: stable; }
+html.page-scroll-locked { overflow: hidden; overscroll-behavior: none; }
 body {
   margin: 0;
   padding-inline: var(--page-gutter);
@@ -523,6 +524,7 @@ section { position: relative; }
   box-shadow: var(--shadow);
   animation: zoomIn 0.22s ease;
   overflow: auto;
+  overscroll-behavior: contain;
 }
 .product-modal-head {
   display: flex;
