@@ -15,23 +15,24 @@ function initNav() {
   const menu = document.getElementById('nav-menu');
   const overlay = document.getElementById('nav-overlay');
   const navClose = document.getElementById('nav-close');
-  if (!navbar || !toggle) return;
-
-  const setIcon = (html) => { toggle.innerHTML = html; };
+  if (!navbar || !toggle || !menu || !navClose || !overlay) return;
+  const mobile = window.matchMedia('(max-width: 900px)');
+  toggle.setAttribute('aria-controls', menu.id);
+  menu.inert = mobile.matches;
 
   const openMenu = () => {
+    if (!mobile.matches) return;
+    menu.inert = false;
     navbar.classList.add('open');
     toggle.setAttribute('aria-expanded', 'true');
-    setIcon('<i class="fas fa-times"></i>');
-    menu.querySelectorAll('a, button').forEach((el, i) => {
-      el.style.transitionDelay = (0.06 + i * 0.06) + 's';
-    });
+    navClose.focus({ preventScroll: true });
   };
   const closeMenu = () => {
+    const wasOpen = navbar.classList.contains('open');
     navbar.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
-    setIcon('<i class="fas fa-bars"></i>');
-    menu.querySelectorAll('a, button').forEach(el => { el.style.transitionDelay = '0s'; });
+    menu.inert = mobile.matches;
+    if (wasOpen && mobile.matches) toggle.focus({ preventScroll: true });
   };
   const toggleMenu = () => {
     if (navbar.classList.contains('open')) closeMenu();
@@ -39,11 +40,22 @@ function initNav() {
   };
 
   toggle.addEventListener('click', toggleMenu);
-  if (navClose) navClose.addEventListener('click', closeMenu);
-  if (overlay) overlay.addEventListener('click', closeMenu);
-  if (menu) menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  navClose.addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  mobile.addEventListener('change', closeMenu);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && navbar.classList.contains('open')) closeMenu();
+    if (!navbar.classList.contains('open')) return;
+    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Tab') {
+      const controls = menu.querySelectorAll('a, button');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    }
   });
 }
 
