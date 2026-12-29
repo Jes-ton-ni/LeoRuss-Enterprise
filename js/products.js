@@ -9,6 +9,8 @@
    homepage featured section.
    =========================================================== */
 
+const FACEBOOK_URL = 'https://www.facebook.com/leoruss.enterprise';
+
 const PRODUCT_CATEGORIES = [
   { id: 'pool-chemicals', label: 'Pool Chemicals', image: 'assets/images/categories/pool-chemicals.svg', description: 'Chlorine tablets, pH testers, shock treatments, algicides and more.' },
   { id: 'led-pool-lights', label: 'LED Pool Lights', image: 'assets/images/categories/led-pool-lights.svg', description: 'Underwater LED and RGB pool lighting for dramatic effect.' },
@@ -70,7 +72,14 @@ function categoryImage(categoryId) {
   return category ? category.image : '';
 }
 
+function isInquirePrice(product) {
+  return !product.price || /inquire/i.test(product.price);
+}
+
 function renderProductCard(product) {
+  const inquireButton = isInquirePrice(product)
+    ? '<a class="btn btn-blue-outline product-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Inquire on Facebook</a>'
+    : '';
   return [
     '<article class="product-card" data-product-id="' + product.id + '">',
       '<img class="product-card-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
@@ -82,6 +91,7 @@ function renderProductCard(product) {
           '<span class="product-price">' + (product.price || 'Inquire for Price') + '</span>',
           '<div class="product-actions">',
             '<button class="btn btn-blue view-details" data-id="' + product.id + '">View Details</button>',
+            inquireButton,
           '</div>',
         '</div>',
       '</div>',
@@ -173,6 +183,9 @@ function openProductModal(productId) {
           '<h2 class="product-modal-name">' + product.name + '</h2>',
           '<p class="product-modal-desc">' + product.description + '</p>',
           '<div class="product-modal-price">' + (product.price || 'Inquire for Price') + '</div>',
+          (isInquirePrice(product)
+            ? '<a class="btn btn-blue-outline product-modal-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Inquire on Facebook</a>'
+            : ''),
         '</div>',
       '</div>',
     '</div>'
