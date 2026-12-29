@@ -1,17 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" role="img" aria-label="Pool chemicals">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Illustration of pool chemical tablets and a water test kit">
   <defs>
-    <linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="chem-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF5FD"/>
+      <stop offset="1" stop-color="#F8FCFF"/>
+    </linearGradient>
+    <linearGradient id="chem-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8E3F8"/>
+      <stop offset="1" stop-color="#398ACB"/>
+    </linearGradient>
+    <linearGradient id="chem-bottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4F1FA"/>
+    </linearGradient>
+    <linearGradient id="chem-cap" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#398ACB"/>
       <stop offset="1" stop-color="#07558D"/>
     </linearGradient>
   </defs>
-  <rect width="280" height="140" fill="#F4F8FB"/>
-  <rect width="280" height="8" fill="url(#c-grad)" rx="4"/>
-  <circle cx="42" cy="58" r="12" fill="#398ACB"/>
-  <circle cx="42" cy="70" r="7" fill="#FFFFFF"/>
-  <rect x="72" y="46" width="86" height="16" rx="3" fill="#398ACB"/>
-  <circle cx="70" cy="55" r="5" fill="#FFD229"/>
-  <path d="M72 68 C72 56, 102 54, 112 54" fill="none" stroke="#07558D" stroke-width="3" stroke-linecap="round"/>
-  <text x="44" y="105" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="800" fill="#07558D">POOL CHEMICALS</text>
-  <text x="44" y="122" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748B">Chlorine, pH, shock, algicides</text>
+  <rect width="480" height="300" fill="url(#chem-bg)"/>
+  <circle cx="420" cy="46" r="74" fill="#B8E3F8" opacity="0.35"/>
+  <circle cx="52" cy="64" r="38" fill="#398ACB" opacity="0.08"/>
+  <path d="M0 250 C80 236 140 262 220 248 C310 232 380 258 480 240 L480 300 L0 300 Z" fill="url(#chem-water)" opacity="0.9"/>
+  <path d="M0 264 C90 250 150 276 240 262 C330 248 400 272 480 256" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <ellipse cx="228" cy="256" rx="92" ry="12" fill="#07558D" opacity="0.18"/>
+
+  <!-- Chlorine tablet bottle -->
+  <rect x="194" y="60" width="22" height="26" rx="6" fill="#D6E8F4"/>
+  <rect x="171" y="74" width="68" height="180" rx="20" fill="url(#chem-bottle)" stroke="#C8DFEF" stroke-width="2"/>
+  <rect x="169" y="46" width="72" height="28" rx="9" fill="url(#chem-cap)"/>
+  <rect x="176" y="74" width="58" height="6" rx="3" fill="#398ACB" opacity="0.22"/>
+  <rect x="171" y="130" width="68" height="66" fill="#398ACB"/>
+  <rect x="171" y="130" width="68" height="8" fill="#07558D" opacity="0.25"/>
+  <path d="M205 147 C205 147 188 168 188 180 A17 17 0 0 0 222 180 C222 168 205 147 205 147 Z" fill="#FFFFFF"/>
+  <path d="M197 180 A8 8 0 0 0 205 188" fill="none" stroke="#B8E3F8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="205" cy="218" r="9" fill="#FFD229"/>
+  <circle cx="205" cy="218" r="4" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- Loose tablets -->
+  <g>
+    <ellipse cx="102" cy="232" rx="44" ry="10" fill="#07558D" opacity="0.14"/>
+    <ellipse cx="98" cy="202" rx="34" ry="13" fill="#FFFFFF" stroke="#C8DFEF" stroke-width="2"/>
+    <ellipse cx="98" cy="190" rx="34" ry="13" fill="#F8FCFF" stroke="#C8DFEF" stroke-width="2"/>
+    <ellipse cx="98" cy="178" rx="34" ry="13" fill="#FFFFFF" stroke="#C8DFEF" stroke-width="2"/>
+    <ellipse cx="98" cy="176" rx="20" ry="7" fill="#E8F4FD"/>
+  </g>
+  <g>
+    <ellipse cx="130" cy="246" rx="24" ry="7" fill="#07558D" opacity="0.12"/>
+    <ellipse cx="130" cy="238" rx="20" ry="8" fill="#FFFFFF" stroke="#C8DFEF" stroke-width="2"/>
+  </g>
+
+  <!-- pH test strip vial -->
+  <g>
+    <ellipse cx="344" cy="242" rx="34" ry="9" fill="#07558D" opacity="0.14"/>
+    <rect x="320" y="98" width="48" height="138" rx="12" fill="#FFFFFF" stroke="#C8DFEF" stroke-width="2"/>
+    <rect x="326" y="112" width="36" height="112" rx="7" fill="#EAF5FD"/>
+    <rect x="334" y="86" width="20" height="18" rx="5" fill="#B8E3F8" stroke="#C8DFEF" stroke-width="2"/>
+    <rect x="318" y="80" width="52" height="20" rx="8" fill="url(#chem-cap)"/>
+    <rect x="332" y="128" width="24" height="10" rx="3" fill="#FFD229"/>
+    <rect x="332" y="146" width="24" height="10" rx="3" fill="#398ACB"/>
+    <rect x="332" y="164" width="24" height="10" rx="3" fill="#B8E3F8"/>
+    <rect x="332" y="182" width="24" height="10" rx="3" fill="#07558D"/>
+    <rect x="332" y="200" width="24" height="10" rx="3" fill="#FFD229"/>
+  </g>
+
+  <!-- Bubbles -->
+  <circle cx="166" cy="112" r="8" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="153" cy="92" r="4" fill="#B8E3F8"/>
+  <circle cx="304" cy="104" r="7" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="390" cy="146" r="5" fill="#B8E3F8"/>
+  <circle cx="270" cy="70" r="4" fill="#FFD229"/>
 </svg>

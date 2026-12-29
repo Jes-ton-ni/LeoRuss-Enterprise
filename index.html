@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leoruss Water Treatment and Supply Services – Official Website | Your One-Stop Pool Shop!</title>
-<meta name="description" content="Leoruss Water Treatment and Supply Services is your one-stop pool shop for swimming pool chemicals, equipment, accessories, lighting, and fittings. Inquire via email or Facebook.">
-<meta name="keywords" content="Leoruss Water Treatment and Supply Services, swimming pool chemicals, pool equipment, LED pool lights, pool fittings, pool accessories">
+<meta name="description" content="Leoruss Water Treatment and Supply Services is your one-stop pool shop in Naga City for swimming pool chemicals, LED lights, cleaning accessories, equipment, and fittings. Inquire via email or Facebook.">
+<meta name="keywords" content="Leoruss Water Treatment and Supply Services, swimming pool chemicals, pool equipment, LED pool lights, pool fittings, pool accessories, Naga City">
 <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -17,16 +17,16 @@
 <script defer src="js/products.js"></script>
 <script defer src="js/main.js"></script>
 </head>
-<body>
+<body class="home-page">
 
 <!-- ------------------------------ Navigation ------------------------------ -->
 <header class="navbar" id="navbar">
   <a href="./" class="nav-left nav-logo" aria-label="Leoruss Water Treatment and Supply Services home page">
     <img src="assets/images/logo.svg" alt="Leoruss Water Treatment and Supply Services logo" class="logo-img">
   </a>
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle main menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
-  <nav class="nav-menu" id="nav-menu">
-    <button class="nav-close" id="nav-close" type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle main menu" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+    <button class="nav-close" id="nav-close" type="button" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
     <a href="./" class="drawer-brand" aria-label="Leoruss Water Treatment and Supply Services"><img src="assets/images/logo.svg" alt="Leoruss Water Treatment and Supply Services" class="drawer-brand-img"></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="./">Home</a></li>
@@ -35,233 +35,357 @@
       <li><a href="services">Services</a></li>
       <li><a href="contact">Contact Us</a></li>
     </ul>
-    <a href="products" class="btn btn-yellow" id="shop-btn"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+    <a href="products" class="btn btn-yellow" id="shop-btn"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Shop Now</a>
   </nav>
   <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 </header>
 
+<main>
 <!-- ------------------------------ Hero ------------------------------ -->
-<section class="hero" id="home">
+<section class="hero" id="home" aria-labelledby="hero-title">
   <div class="hero-inner container">
     <div class="hero-text">
-      <h1 class="hero-title">YOUR ONE-STOP POOL SHOP!</h1>
-      <p class="hero-sub">Everything You Need for a Clean, Safe, and Beautiful Swimming Pool.</p>
+      <p class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span> Pool Supplies &amp; Water Treatment</p>
+      <h1 class="hero-title" id="hero-title">Everything You Need for a Clean, Safe, and Beautiful Swimming Pool.</h1>
+      <p class="hero-sub">From pool chemicals and LED lighting to cleaning accessories, equipment, and fittings, Leoruss Water Treatment and Supply Services gives you one convenient place to find what your pool needs.</p>
       <div class="hero-ctas">
-        <a href="products" class="btn btn-yellow" id="hero-explore">EXPLORE PRODUCTS <i class="fas fa-arrow-right"></i></a>
-        <a href="contact" class="btn btn-blue-outline" id="hero-contact">CONTACT US</a>
+        <a href="products" class="btn btn-yellow" id="hero-explore">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="contact" class="btn hero-btn-ghost" id="hero-contact">Contact Us</a>
       </div>
+      <ul class="hero-meta" aria-label="Business highlights">
+        <li><i class="fas fa-location-dot" aria-hidden="true"></i> Naga City, Camarines Sur</li>
+        <li><i class="fas fa-comments" aria-hidden="true"></i> Facebook &amp; email inquiries</li>
+      </ul>
     </div>
-    <div class="hero-visual">
-      <img src="assets/images/hero-pool.svg" alt="Swimming pool" class="hero-bg-img">
-      <div class="hero-prod-stack">
-        <img src="assets/images/products/chemicals.svg" alt="Pool chemicals" class="hero-prod-img hero-prod-a">
-        <img src="assets/images/products/led-lights.svg" alt="LED pool lights" class="hero-prod-img hero-prod-b">
-        <img src="assets/images/products/equipment.svg" alt="Pool equipment" class="hero-prod-img hero-prod-c">
+    <figure class="hero-visual">
+      <div class="hero-photo-wrap">
+        <img src="assets/images/home-hero-pool.jpg" width="1600" height="1068" alt="Illustrative photo of a clear blue swimming pool beside a modern home" class="hero-photo" fetchpriority="high" decoding="async">
+        <figcaption class="hero-photo-card">
+          <span class="hero-photo-card-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+          <span class="hero-photo-card-text">
+            <strong>Complete pool supply</strong>
+            <span>Five categories, one supplier</span>
+          </span>
+        </figcaption>
       </div>
-    </div>
+    </figure>
   </div>
 </section>
 
 <!-- ------------------------------ Product categories ------------------------------ -->
-<section class="section categories" id="categories" data-reveal>
+<section class="section categories" id="categories" aria-labelledby="categories-title" data-reveal>
   <div class="section-head">
-    <p class="section-sub">All You Need for a Perfect Swimming Pool</p>
-    <h2 class="section-title">Explore Product Categories</h2>
+    <p class="section-sub">Shop by Category</p>
+    <h2 class="section-title" id="categories-title">Explore Product Categories</h2>
+    <p class="section-desc">Find the right supplies for every part of pool care, from everyday water treatment to finishing details.</p>
   </div>
   <div class="category-grid">
-    <div class="category-card">
-      <img src="assets/images/categories/pool-chemicals.svg" alt="Pool chemicals" loading="lazy">
-      <div class="category-card-body">
-        <span class="category-name">Pool Chemicals</span>
-        <p class="category-desc">Chlorine tablets, pH testers, shock treatments and more for crystal-clear water.</p>
-        <a href="products" class="btn btn-yellow category-btn">Explore Products</a>
+    <article class="category-card">
+      <div class="category-media">
+        <img src="assets/images/categories/pool-chemicals.svg" alt="Illustration of pool chemical tablets and a water test kit" loading="lazy" decoding="async">
       </div>
-    </div>
-    <div class="category-card">
-      <img src="assets/images/categories/led-pool-lights.svg" alt="LED pool lights" loading="lazy">
       <div class="category-card-body">
-        <span class="category-name">LED Pool Lights</span>
-        <p class="category-desc">Underwater LED lights and RGB pool lighting for dramatic effect.</p>
-        <a href="products" class="btn btn-yellow category-btn">Explore Products</a>
+        <h3 class="category-name">Pool Chemicals</h3>
+        <p class="category-desc">Chlorine tablets, pH test strips, algae control, and other water-care essentials.</p>
+        <a href="products?category=pool-chemicals" class="btn btn-yellow category-btn" aria-label="Explore Pool Chemicals">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="category-card">
-      <img src="assets/images/categories/pool-cleaning.svg" alt="Pool cleaning accessories" loading="lazy">
+    </article>
+    <article class="category-card">
+      <div class="category-media">
+        <img src="assets/images/categories/led-pool-lights.svg" alt="Illustration of glowing underwater LED pool lights" loading="lazy" decoding="async">
+      </div>
       <div class="category-card-body">
-        <span class="category-name">Pool Cleaning</span>
-        <p class="category-desc">Hand skimmers, vacuums, leaf rakes and other essential cleaning accessories.</p>
-        <a href="products" class="btn btn-yellow category-btn">Explore Products</a>
+        <h3 class="category-name">LED Pool Lights</h3>
+        <p class="category-desc">Underwater RGB lights and LED strip kits for a brighter pool after dark.</p>
+        <a href="products?category=led-pool-lights" class="btn btn-yellow category-btn" aria-label="Explore LED Pool Lights">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="category-card">
-      <img src="assets/images/categories/pool-equipment.svg" alt="Pool equipment" loading="lazy">
+    </article>
+    <article class="category-card">
+      <div class="category-media">
+        <img src="assets/images/categories/pool-cleaning.svg" alt="Illustration of a pool skimmer net and cleaning pole" loading="lazy" decoding="async">
+      </div>
       <div class="category-card-body">
-        <span class="category-name">Pool Equipment</span>
-        <p class="category-desc">Sand filters, variable speed pumps and other essential pool equipment.</p>
-        <a href="products" class="btn btn-yellow category-btn">Explore Products</a>
+        <h3 class="category-name">Pool Cleaning</h3>
+        <p class="category-desc">Skimmers, vacuum hoses, rakes, and poles for routine pool upkeep.</p>
+        <a href="products?category=pool-cleaning" class="btn btn-yellow category-btn" aria-label="Explore Pool Cleaning">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="category-card">
-      <img src="assets/images/categories/pool-fittings.svg" alt="Pool fittings" loading="lazy">
+    </article>
+    <article class="category-card">
+      <div class="category-media">
+        <img src="assets/images/categories/pool-equipment.svg" alt="Illustration of a pool sand filter tank and pump" loading="lazy" decoding="async">
+      </div>
       <div class="category-card-body">
-        <span class="category-name">Pool Fittings</span>
-        <p class="category-desc">PVC unions, pipe elbows, flanges and other replacement fittings.</p>
-        <a href="products" class="btn btn-yellow category-btn">Explore Products</a>
+        <h3 class="category-name">Pool Equipment</h3>
+        <p class="category-desc">Sand filters, pumps, and core equipment for your pool system.</p>
+        <a href="products?category=pool-equipment" class="btn btn-yellow category-btn" aria-label="Explore Pool Equipment">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
+    </article>
+    <article class="category-card">
+      <div class="category-media">
+        <img src="assets/images/categories/pool-fittings.svg" alt="Illustration of PVC pool pipes, elbows, unions, and flanges" loading="lazy" decoding="async">
+      </div>
+      <div class="category-card-body">
+        <h3 class="category-name">Pool Fittings</h3>
+        <p class="category-desc">PVC unions, couplings, elbows, drain covers, and replacement parts.</p>
+        <a href="products?category=pool-fittings" class="btn btn-yellow category-btn" aria-label="Explore Pool Fittings">Explore Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
   </div>
 </section>
 
 <!-- ------------------------------ Featured products ------------------------------ -->
-<section class="section featured" id="featured-products" data-reveal>
+<section class="section featured" id="featured-products" aria-labelledby="featured-title" data-reveal>
   <div class="section-head">
-    <p class="section-sub">Sample Products</p>
-    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">Curated for Pool Care</p>
+    <h2 class="section-title" id="featured-title">Featured Products</h2>
+    <p class="section-desc">A selection of products from our catalog. Prices and stock are confirmed when you inquire.</p>
   </div>
   <div class="product-grid" id="featured-grid"></div>
   <div class="all-products-link">
-    <a href="products" class="btn btn-blue-outline">View All Products &amp; Categories</a>
+    <a href="products" class="btn btn-blue">View All Products <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </section>
 
 <!-- ------------------------------ About us ------------------------------ -->
-<section class="section about-grid" id="about" data-reveal>
+<section class="section about-grid" id="about" aria-labelledby="about-title" data-reveal>
   <div class="about-text">
-    <p class="section-sub">Your Trusted Partner for Swimming Pool Solutions</p>
-    <h2 class="section-title">About Us</h2>
-    <p class="about-desc">We are Leoruss Water Treatment and Supply Services, a one-stop supplier of swimming pool chemicals, equipment, accessories, lighting and fittings. Our mission is to make it easy for pool owners to get everything they need - safely and conveniently.</p>
+    <p class="section-sub">About Leoruss</p>
+    <h2 class="section-title" id="about-title">Your Trusted Partner for Swimming Pool Solutions</h2>
+    <p class="about-desc">Leoruss Water Treatment and Supply Services is a one-stop supplier of swimming pool chemicals, equipment, accessories, lighting, and fittings. From our shop in Naga City, we help pool owners find the right products for cleaner, safer, and better-looking pools, with practical guidance before you buy.</p>
     <ul class="about-list">
-      <li><i class="fas fa-check-circle"></i> Commitment to product quality</li>
-      <li><i class="fas fa-check-circle"></i> Swimming pool product solutions for every need</li>
-      <li><i class="fas fa-check-circle"></i> Customer satisfaction guaranteed</li>
-      <li><i class="fas fa-check-circle"></i> Why customers should choose Leoruss Water Treatment and Supply Services</li>
+      <li>
+        <span class="about-list-icon" aria-hidden="true"><i class="fas fa-boxes-stacked"></i></span>
+        <div>
+          <strong>A complete range of pool products</strong>
+          <p>Chemicals, lighting, cleaning tools, equipment, and fittings in one catalog.</p>
+        </div>
+      </li>
+      <li>
+        <span class="about-list-icon" aria-hidden="true"><i class="fas fa-headset"></i></span>
+        <div>
+          <strong>Help choosing the right item</strong>
+          <p>Ask about product selection, compatibility, or replacement parts before you order.</p>
+        </div>
+      </li>
+      <li>
+        <span class="about-list-icon" aria-hidden="true"><i class="fas fa-phone-volume"></i></span>
+        <div>
+          <strong>Simple ways to inquire</strong>
+          <p>Reach us by phone, email, or Facebook for pricing and availability.</p>
+        </div>
+      </li>
     </ul>
-    <a href="about" class="btn btn-blue-outline">Learn More About Us</a>
+    <a href="about" class="btn btn-blue-outline">Learn More About Us <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
   <div class="about-img-wrap">
-    <img src="assets/images/hero-pool.svg" alt="Swimming pool with our pool equipment" class="about-img" loading="lazy">
+    <img src="assets/images/home-about-pool.jpg" width="1200" height="800" alt="Illustrative photo of a clean residential swimming pool with patio seating" class="about-img" loading="lazy" decoding="async">
+    <div class="about-badge">
+      <span class="about-badge-icon" aria-hidden="true"><i class="fas fa-water"></i></span>
+      <span class="about-badge-text">
+        <strong>One-stop pool supply</strong>
+        <span>For cleaner, safer pools</span>
+      </span>
+    </div>
   </div>
 </section>
 
 <!-- ------------------------------ Services ------------------------------ -->
-<section class="section services services-home" id="services" data-reveal>
+<section class="section services services-home" id="services" aria-labelledby="services-title" data-reveal>
   <div class="section-head">
-    <p class="section-sub">What We Offer</p>
-    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">How We Can Help</p>
+    <h2 class="section-title" id="services-title">Product Advice &amp; Support</h2>
+    <p class="section-desc">Practical guidance to help you choose the right supplies for your pool. Our focus is product advice, selection, and supply.</p>
   </div>
   <div class="services-grid">
-    <div class="service-card">
-      <i class="fas fa-tint"></i>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-flask"></i></span>
+        <span class="service-tag">Product Guidance</span>
+      </div>
       <h3>Chemical Treatment Advice</h3>
-      <p>Guidance on the right chemicals for your pool, water testing, and safety tips.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-wrench"></i>
+      <p>Guidance on choosing pool chemicals and test kits, with practical tips for routine water testing and safe handling.</p>
+    </article>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-gears"></i></span>
+        <span class="service-tag">Product Guidance</span>
+      </div>
       <h3>Pool Equipment Advice</h3>
-      <p>Find the right pump, filter, and equipment for your pool size and type.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-lightbulb"></i>
+      <p>Help comparing pumps, filters, and other equipment so you can choose products suited to your pool's size and setup.</p>
+    </article>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-lightbulb"></i></span>
+        <span class="service-tag">Product Selection</span>
+      </div>
       <h3>Pool Lighting Solutions</h3>
-      <p>LED pool lighting installation options for color and ambiance.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-toolbox"></i>
+      <p>Explore LED and RGB pool lighting options, with guidance on features, placement, and compatibility for your pool.</p>
+    </article>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-broom"></i></span>
+        <span class="service-tag">Product Support</span>
+      </div>
       <h3>Maintenance Support</h3>
-      <p>Help keeping your pool clean and running smoothly year-round.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-thumbs-up"></i>
+      <p>Get help finding cleaning accessories, replacement parts, and everyday supplies for regular pool upkeep.</p>
+    </article>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></span>
+        <span class="service-tag">Product Guidance</span>
+      </div>
       <h3>Installation Guidance</h3>
-      <p>Tips and products for setting up and maintaining your pool.</p>
-    </div>
-    <div class="service-card">
-      <i class="fas fa-life-ring"></i>
+      <p>Ask about the fittings and products needed for your pool setup, with tips to help you plan the next step.</p>
+    </article>
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+        <span class="service-tag">Product Guidance</span>
+      </div>
       <h3>Safety First</h3>
-      <p>Make sure your pool is safe for everyone with the right accessories and equipment.</p>
-    </div>
+      <p>Find the right safety accessories and replacement parts, such as drain covers and protective fittings, for added peace of mind.</p>
+    </article>
   </div>
+  <p class="services-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Services listed here are product advice and selection guidance. For installation or on-site maintenance work, please contact us to confirm what is available.</span></p>
 </section>
 
 <!-- ------------------------------ Why choose us ------------------------------ -->
-<section class="section why-choose" id="why" data-reveal>
+<section class="section why-choose" id="why" aria-labelledby="why-title" data-reveal>
   <div class="section-head">
-    <h2 class="section-title">Why Choose Leoruss Water Treatment and Supply Services?</h2>
+    <p class="section-sub why-sub">Why Choose Us</p>
+    <h2 class="section-title" id="why-title">Why Pool Owners Choose Leoruss</h2>
+    <p class="section-desc why-desc">A straightforward mix of product range, practical help, and easy ways to get in touch.</p>
   </div>
   <ul class="container why-grid">
-    <li class="why-item"><i class="fas fa-shopping-cart" aria-hidden="true"></i><span>Wide Range of Pool Products</span></li>
-    <li class="why-item"><i class="fas fa-award" aria-hidden="true"></i><span>Quality Products</span></li>
-    <li class="why-item"><i class="fas fa-headset" aria-hidden="true"></i><span>Reliable Customer Support</span></li>
-    <li class="why-item"><i class="fas fa-object-group" aria-hidden="true"></i><span>Complete Pool Solutions</span></li>
-    <li class="why-item"><i class="fab fa-facebook" aria-hidden="true"></i><span>Fast Product Inquiries</span></li>
+    <li class="why-item">
+      <span class="why-icon" aria-hidden="true"><i class="fas fa-boxes-stacked"></i></span>
+      <h3>Wide Range of Pool Products</h3>
+      <p>Chemicals, lighting, cleaning tools, equipment, and fittings in one catalog.</p>
+    </li>
+    <li class="why-item">
+      <span class="why-icon" aria-hidden="true"><i class="fas fa-list-check"></i></span>
+      <h3>Guided Product Selection</h3>
+      <p>Ask about compatibility, sizing, and replacement parts for your pool setup.</p>
+    </li>
+    <li class="why-item">
+      <span class="why-icon" aria-hidden="true"><i class="fas fa-headset"></i></span>
+      <h3>Helpful Customer Support</h3>
+      <p>Get clear answers to product questions before you decide what to order.</p>
+    </li>
+    <li class="why-item">
+      <span class="why-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
+      <h3>Complete Pool Solutions</h3>
+      <p>Products for water care, cleaning, lighting, plumbing, and equipment in one place.</p>
+    </li>
+    <li class="why-item">
+      <span class="why-icon" aria-hidden="true"><i class="fas fa-comments"></i></span>
+      <h3>Convenient Product Inquiries</h3>
+      <p>Send product questions through Facebook or email, or call us directly.</p>
+    </li>
   </ul>
 </section>
 
 <!-- ------------------------------ FAQ ------------------------------ -->
-<section class="section faq-section" id="faq" aria-labelledby="faq-title">
+<section class="section faq-section" id="faq" aria-labelledby="faq-title" data-reveal>
   <div class="section-head">
+    <p class="section-sub">Good to Know</p>
     <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+    <p class="section-desc">Quick answers about our products, pricing, and ordering inquiries.</p>
   </div>
   <div class="faq-list">
-    <details class="faq-item">
-      <summary>What pool products do you sell?</summary>
-      <p>We supply pool chemicals, cleaning accessories, equipment, LED pool lights, and fittings. Browse the <a href="products">Products page</a> to see what we carry.</p>
+    <details class="faq-item" name="home-faq" open>
+      <summary>
+        <span>What pool products do you supply?</span>
+        <span class="faq-icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+      </summary>
+      <div class="faq-answer">
+        <p>We supply pool chemicals, LED pool lights, cleaning accessories, pool equipment, and fittings. Browse the <a href="products">Products page</a> or filter by category to see the range.</p>
+      </div>
     </details>
-    <details class="faq-item">
-      <summary>How do I check prices and availability?</summary>
-      <p>Send us the product name and quantity through our <a href="contact">Contact page</a> or <a href="https://www.facebook.com/leoruss.enterprise">Facebook page</a> so we can confirm pricing and stock.</p>
+    <details class="faq-item" name="home-faq">
+      <summary>
+        <span>How can I check prices and availability?</span>
+        <span class="faq-icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Send us the product name and quantity through our <a href="contact">Contact page</a>, <a href="mailto:leorussbuilders2022@gmail.com">email</a>, or <a href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">Facebook page</a>. We will confirm pricing and stock based on your inquiry.</p>
+      </div>
     </details>
-    <details class="faq-item">
-      <summary>Can you help me choose the right pool equipment?</summary>
-      <p>Yes. Share your pool dimensions and what you need help with. If you’re replacing equipment, include its model number or a photo of the label. See our <a href="services">Services page</a> for the advice we offer.</p>
+    <details class="faq-item" name="home-faq">
+      <summary>
+        <span>Can you help me choose the right pool equipment?</span>
+        <span class="faq-icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. Tell us your pool size, type, and what you are looking for. If you are replacing equipment, include the model number or a photo of the label. Visit our <a href="services">Services page</a> to see the product guidance we offer.</p>
+      </div>
     </details>
-    <details class="faq-item">
-      <summary>Where is your shop located?</summary>
-      <p>Visit us at Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur.</p>
+    <details class="faq-item" name="home-faq">
+      <summary>
+        <span>Where is your shop located?</span>
+        <span class="faq-icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Visit us at Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur. You can open the location in Google Maps from our <a href="contact">Contact page</a>.</p>
+      </div>
     </details>
-    <details class="faq-item">
-      <summary>Do you offer pickup or delivery?</summary>
-      <p><a href="contact">Contact us</a> with the items you need and your location to confirm available pickup or delivery options before ordering.</p>
+    <details class="faq-item" name="home-faq">
+      <summary>
+        <span>Do you offer pickup or delivery?</span>
+        <span class="faq-icon" aria-hidden="true"><i class="fas fa-plus"></i></span>
+      </summary>
+      <div class="faq-answer">
+        <p>Pickup and delivery options depend on the items and your location. <a href="contact">Contact us</a> before ordering with your list and address so we can confirm what is available.</p>
+      </div>
     </details>
   </div>
+  <p class="faq-help">Still have a question? <a href="contact">Contact us</a> or <a href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">message us on Facebook</a>.</p>
 </section>
 
 <!-- ------------------------------ Contact ------------------------------ -->
-<section class="section contact-section" id="contact" data-reveal>
+<section class="section contact-section" id="contact" aria-labelledby="contact-title" data-reveal>
   <div class="section-head">
     <p class="section-sub">Get in Touch With Us</p>
-    <h2 class="section-title">Contact Us</h2>
+    <h2 class="section-title" id="contact-title">Contact Us</h2>
+    <p class="section-desc">Have a question about a product or need help with an inquiry? Reach us through any of the options below.</p>
   </div>
   <div class="contact-cards">
     <div class="contact-card">
-      <i class="fas fa-phone-volume"></i>
+      <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone-volume"></i></span>
       <span class="contact-label">Phone</span>
-      <p class="contact-val">09435487503</p>
+      <a class="contact-val contact-link" href="tel:09435487503">0943 548 7503</a>
+      <span class="contact-hint">Tap to call</span>
     </div>
     <div class="contact-card">
-      <i class="fas fa-envelope"></i>
+      <span class="contact-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
       <span class="contact-label">Email</span>
-      <p class="contact-val">leorussbuilders2022@gmail.com</p>
+      <a class="contact-val contact-link" href="mailto:leorussbuilders2022@gmail.com">leorussbuilders2022@gmail.com</a>
+      <span class="contact-hint">Send an email inquiry</span>
     </div>
     <div class="contact-card">
-      <i class="fas fa-map-marker-alt"></i>
+      <span class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
       <span class="contact-label">Address</span>
-      <p class="contact-val">Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur</p>
+      <a class="contact-val contact-link contact-address" href="https://www.google.com/maps/search/?api=1&amp;query=Leoruss+Swimming+Pool+Construction+and+Supply%2C+Door+3%2C+LF+Bldg+II%2C+Concepcion+Peque%C3%B1a%2C+Naga+City%2C+Camarines+Sur" target="_blank" rel="noopener">
+        <span>Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur</span>
+        <span class="contact-hint">Open in Google Maps <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+      </a>
     </div>
     <div class="contact-card">
-      <i class="fab fa-facebook"></i>
+      <span class="contact-icon" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
       <span class="contact-label">Facebook</span>
-      <p class="contact-val"><a href="https://www.facebook.com/leoruss.enterprise">Leoruss Builders / LeorussEnterprise LE</a></p>
+      <a class="contact-val contact-link" href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">Leoruss Builders / LeorussEnterprise LE</a>
+      <span class="contact-hint">Message us on Facebook</span>
     </div>
   </div>
-    <div class="contact-actions">
-    <a href="https://www.facebook.com/leoruss.enterprise" class="btn btn-blue-outline facebook-link"><i class="fab fa-facebook"></i> Contact on Facebook</a>
-    <a href="mailto:leorussbuilders2022@gmail.com?subject=Leoruss%20Water%20Treatment%20and%20Supply%20Services%20Inquiry" class="btn btn-blue-outline email-link"><i class="fas fa-envelope"></i> Email Us</a>
+  <div class="contact-actions">
+    <a href="https://www.facebook.com/leoruss.enterprise" class="btn btn-blue facebook-link" target="_blank" rel="noopener"><i class="fab fa-facebook" aria-hidden="true"></i> Contact on Facebook</a>
+    <a href="mailto:leorussbuilders2022@gmail.com?subject=Leoruss%20Water%20Treatment%20and%20Supply%20Services%20Inquiry" class="btn btn-yellow email-link"><i class="fas fa-envelope" aria-hidden="true"></i> Email Us</a>
   </div>
 </section>
+</main>
 
 <!-- ------------------------------ Footer ------------------------------ -->
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
 
 <footer class="footer" id="footer">
   <div class="footer-top">
@@ -269,9 +393,9 @@
       <a href="./" class="footer-logo"><img src="assets/images/logo.svg" alt="Leoruss Water Treatment and Supply Services" class="footer-logo-img"></a>
       <p class="footer-desc">We are Leoruss Water Treatment and Supply Services, a one-stop shop for swimming pool chemicals, equipment, accessories, lighting, and fittings.</p>
       <div class="footer-socials">
-        <a href="https://www.facebook.com/leoruss.enterprise" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-        <a href="mailto:leorussbuilders2022@gmail.com" class="footer-social" aria-label="Email us"><i class="fas fa-envelope"></i></a>
-        <a href="tel:09435487503" class="footer-social" aria-label="Call us"><i class="fas fa-phone-volume"></i></a>
+        <a href="https://www.facebook.com/leoruss.enterprise" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="mailto:leorussbuilders2022@gmail.com" class="footer-social" aria-label="Email us"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a href="tel:09435487503" class="footer-social" aria-label="Call us"><i class="fas fa-phone-volume" aria-hidden="true"></i></a>
       </div>
     </div>
     <nav class="footer-col" aria-label="Footer navigation">
@@ -297,10 +421,10 @@
     <div class="footer-col footer-col-contact">
       <h3 class="footer-heading">Get in Touch</h3>
       <ul class="footer-contact">
-        <li><i class="fas fa-phone-volume"></i> <a href="tel:09435487503">0943 548 7503</a></li>
-        <li><i class="fas fa-envelope"></i> <a href="mailto:leorussbuilders2022@gmail.com">leorussbuilders2022@gmail.com</a></li>
-        <li><i class="fas fa-map-marker-alt"></i> <span>Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur</span></li>
-        <li><i class="fab fa-facebook-f"></i> <a href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">Leoruss Builders / LeorussEnterprise LE</a></li>
+        <li><i class="fas fa-phone-volume" aria-hidden="true"></i> <a href="tel:09435487503">0943 548 7503</a></li>
+        <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:leorussbuilders2022@gmail.com">leorussbuilders2022@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span>Door 3, LF Bldg II, Concepcion Pequeña, Naga City, Camarines Sur</span></li>
+        <li><i class="fab fa-facebook-f" aria-hidden="true"></i> <a href="https://www.facebook.com/leoruss.enterprise" target="_blank" rel="noopener">Leoruss Builders / LeorussEnterprise LE</a></li>
       </ul>
     </div>
   </div>

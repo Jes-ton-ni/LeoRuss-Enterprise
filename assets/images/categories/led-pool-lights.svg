@@ -1,10 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" role="img" aria-label="LED pool lights">
-  <rect width="280" height="140" fill="#FFFFFF" rx="10"/>
-  <circle cx="80" cy="72" r="24" fill="#FFD229" opacity="0.3"/>
-  <circle cx="80" cy="72" r="12" fill="#FFD229"/>
-  <circle cx="205" cy="80" r="20" fill="#398ACB" opacity="0.25"/>
-  <circle cx="205" cy="80" r="10" fill="#FFFFFF" opacity="0.9"/>
-  <rect x="58" y="100" width="40" height="28" rx="3" fill="#E8E8E8"/>
-  <text x="58" y="125" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="800" fill="#07558D">LED POOL LIGHTS</text>
-  <text x="58" y="140" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748B">RGB lights for dramatic effect</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Illustration of glowing underwater LED pool lights">
+  <defs>
+    <linearGradient id="led-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A5C97"/>
+      <stop offset="1" stop-color="#063E66"/>
+    </linearGradient>
+    <radialGradient id="led-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD229" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#FFD229" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFD229" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="led-cyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#B8E3F8" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#B8E3F8" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#B8E3F8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="led-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8F4FD"/>
+      <stop offset="1" stop-color="#8FC9EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#led-bg)"/>
+  <path d="M0 0 H480 V38 C400 52 330 26 250 40 C170 54 90 28 0 44 Z" fill="#FFFFFF" opacity="0.06"/>
+  <path d="M0 256 C80 240 140 266 230 252 C320 238 392 264 480 246 L480 300 L0 300 Z" fill="#032F50" opacity="0.5"/>
+  <path d="M0 270 C96 254 160 280 252 266 C342 252 404 276 480 260" fill="none" stroke="#B8E3F8" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- Light beams -->
+  <path d="M222 144 L46 76 L70 178 Z" fill="#B8E3F8" opacity="0.12"/>
+  <path d="M222 144 L46 224 L96 270 Z" fill="#398ACB" opacity="0.2"/>
+  <path d="M322 144 L454 60 L448 182 Z" fill="#FFD229" opacity="0.14"/>
+  <path d="M322 144 L440 238 L372 268 Z" fill="#B8E3F8" opacity="0.12"/>
+
+  <!-- Main light fixture -->
+  <circle cx="272" cy="150" r="118" fill="url(#led-glow)"/>
+  <circle cx="272" cy="150" r="70" fill="#063A5E" stroke="#398ACB" stroke-width="4"/>
+  <circle cx="272" cy="150" r="56" fill="url(#led-ring)"/>
+  <circle cx="272" cy="150" r="44" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="272" cy="150" r="34" fill="#FFD229"/>
+  <circle cx="261" cy="138" r="12" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="272" cy="150" r="76" fill="none" stroke="#B8E3F8" stroke-width="2" opacity="0.4"/>
+  <circle cx="272" cy="150" r="88" fill="none" stroke="#B8E3F8" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Smaller accent light -->
+  <circle cx="118" cy="90" r="52" fill="url(#led-cyan)"/>
+  <circle cx="118" cy="90" r="25" fill="#063A5E" stroke="#398ACB" stroke-width="3"/>
+  <circle cx="118" cy="90" r="18" fill="url(#led-ring)"/>
+  <circle cx="118" cy="90" r="10" fill="#B8E3F8"/>
+
+  <!-- Bubbles -->
+  <circle cx="174" cy="224" r="9" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.5"/>
+  <circle cx="190" cy="200" r="5" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="390" cy="92" r="8" fill="none" stroke="#B8E3F8" stroke-width="2" opacity="0.55"/>
+  <circle cx="406" cy="116" r="4" fill="#B8E3F8" opacity="0.6"/>
+  <circle cx="147" cy="180" r="4" fill="#FFD229" opacity="0.8"/>
+  <circle cx="356" cy="226" r="6" fill="#FFFFFF" opacity="0.35"/>
 </svg>

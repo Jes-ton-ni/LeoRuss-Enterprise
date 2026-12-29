@@ -6,6 +6,7 @@
      - Scroll-reveal animations
      - Back-to-top button
      - Product details modal escape-close
+     - FAQ accordion (one answer open at a time)
      - Footer copyright year
    =========================================================== */
 
@@ -125,6 +126,24 @@ function initFooterYear() {
   if (el) el.textContent = new Date().getFullYear();
 }
 
+function initFaqAccordion() {
+  const items = Array.from(document.querySelectorAll('.faq-item'));
+  if (!items.length) return;
+  items.forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      items.forEach(other => {
+        if (other === item || !other.open) return;
+        // Keep one FAQ answer open at a time, including in browsers
+        // that do not yet support exclusive <details name="...">.
+        if (other.getAttribute('name') && other.getAttribute('name') === item.getAttribute('name')) {
+          other.open = false;
+        }
+      });
+    });
+  });
+}
+
 function initProductModalEsc() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeProductModal();
@@ -153,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initBackToTop();
   initFooterYear();
+  initFaqAccordion();
   initProductModalEsc();
   if (typeof renderFeaturedProducts === 'function') renderFeaturedProducts();
   if (typeof initCategoryFilters === 'function') initCategoryFilters();

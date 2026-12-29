@@ -1,8 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" role="img" aria-label="Pool equipment">
-  <rect width="280" height="140" fill="#FFFFFF" rx="10"/>
-  <rect x="60" y="52" width="160" height="84" rx="6" fill="#398ACB"/>
-  <circle cx="150" cy="62" r="8" fill="#FFFFFF" opacity="0.7"/>
-  <rect x="134" y="42" width="30" height="6" fill="#FFFFFF" opacity="0.6" rx="2"/>
-  <text x="70" y="104" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">POOL EQUIPMENT</text>
-  <text x="70" y="124" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="500" fill="#FFFFFF">Filters, pumps, tanks &amp; more</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Illustration of a pool sand filter tank and pump">
+  <defs>
+    <linearGradient id="equip-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF5FD"/>
+      <stop offset="1" stop-color="#F8FCFF"/>
+    </linearGradient>
+    <linearGradient id="equip-tank" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#E7F3FB"/>
+      <stop offset="1" stop-color="#C7E2F4"/>
+    </linearGradient>
+    <linearGradient id="equip-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#398ACB"/>
+      <stop offset="1" stop-color="#07558D"/>
+    </linearGradient>
+    <linearGradient id="equip-pump" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#398ACB"/>
+      <stop offset="1" stop-color="#07558D"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#equip-bg)"/>
+  <circle cx="70" cy="56" r="52" fill="#B8E3F8" opacity="0.38"/>
+  <circle cx="430" cy="228" r="60" fill="#398ACB" opacity="0.08"/>
+  <ellipse cx="244" cy="258" rx="166" ry="18" fill="#07558D" opacity="0.12"/>
+
+  <!-- Pipes -->
+  <path d="M274 120 H336 V176" fill="none" stroke="#07558D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274 120 H336 V176" fill="none" stroke="#B8E3F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="320" y="150" width="32" height="18" rx="5" fill="#FFD229"/>
+
+  <!-- Filter tank -->
+  <g>
+    <rect x="168" y="76" width="112" height="166" rx="34" fill="url(#equip-tank)" stroke="#B9D8EC" stroke-width="2"/>
+    <path d="M168 122 H280 M168 198 H280" stroke="#398ACB" stroke-width="6" opacity="0.35"/>
+    <ellipse cx="224" cy="76" rx="56" ry="14" fill="#D6ECFA" stroke="#B9D8EC" stroke-width="2"/>
+    <rect x="198" y="42" width="52" height="36" rx="10" fill="url(#equip-cap)"/>
+    <rect x="212" y="30" width="24" height="18" rx="6" fill="#07558D"/>
+    <!-- Pressure gauge -->
+    <circle cx="282" cy="60" r="18" fill="#FFFFFF" stroke="#07558D" stroke-width="4"/>
+    <circle cx="282" cy="60" r="10" fill="#EAF5FD"/>
+    <path d="M282 60 L290 52" stroke="#FFD229" stroke-width="3" stroke-linecap="round"/>
+    <!-- Tank label -->
+    <circle cx="224" cy="162" r="22" fill="#398ACB"/>
+    <path d="M224 148 C224 148 210 166 210 175 A14 14 0 0 0 238 175 C238 166 224 148 224 148 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Pump -->
+  <g>
+    <rect x="286" y="176" width="112" height="74" rx="18" fill="url(#equip-pump)"/>
+    <rect x="300" y="188" width="46" height="50" rx="12" fill="#0B4E7D" opacity="0.55"/>
+    <circle cx="364" cy="200" r="20" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="364" cy="200" r="12" fill="#B8E3F8"/>
+    <rect x="300" y="246" width="82" height="10" rx="4" fill="#063E66" opacity="0.5"/>
+    <rect x="285" y="232" width="20" height="18" rx="5" fill="#FFD229"/>
+  </g>
+
+  <!-- Fittings and drops -->
+  <rect x="312" y="100" width="48" height="22" rx="6" fill="#FFFFFF" stroke="#07558D" stroke-width="3"/>
+  <path d="M100 150 C100 150 86 168 86 177 A14 14 0 0 0 114 177 C114 168 100 150 100 150 Z" fill="#398ACB" opacity="0.75"/>
+  <path d="M124 186 C124 186 115 197 115 203 A9 9 0 0 0 133 203 C133 197 124 186 124 186 Z" fill="#B8E3F8"/>
+  <circle cx="118" cy="96" r="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="414" cy="122" r="5" fill="#FFD229"/>
+  <circle cx="390" cy="86" r="8" fill="#B8E3F8" opacity="0.65"/>
 </svg>

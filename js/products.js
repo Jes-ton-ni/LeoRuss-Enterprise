@@ -29,7 +29,7 @@ const PRODUCTS = [
   { id: 'p-002', name: 'Pool pH Test Strips Kit (100 strips)', category: 'pool-chemicals', featured: true,
     description: 'Fast and accurate pH and alkalinity test strips with a quick-read color chart for routine water checks.',
     image: 'assets/images/products/chemicals.svg', price: 'Inquire for Price' },
-  { id: 'p-003', name: 'Algae-Free Solution Gallon', category: 'pool-chemicals', featured: true,
+  { id: 'p-003', name: 'Algae-Free Solution Gallon', category: 'pool-chemicals', featured: false,
     description: 'Effective algae control for crystal-clear water. Safe for residential use when dosed correctly.',
     image: 'assets/images/products/chemicals.svg', price: 'Inquire for Price' },
   { id: 'p-004', name: 'RGB LED Pool Light (12" In-Ground)', category: 'led-pool-lights', featured: true,

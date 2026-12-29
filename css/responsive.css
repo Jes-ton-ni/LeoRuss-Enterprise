@@ -5,6 +5,20 @@
      - ≤640px: single-column layouts, contact buttons stacked
    =========================================================== */
 
+@media (max-width: 1100px) {
+  .home-page .featured .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-page .category-grid,
+  .home-page .why-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .home-page .category-card,
+  .home-page .why-item { grid-column: span 2; }
+  .home-page .category-card:nth-child(4),
+  .home-page .why-item:nth-child(4) { grid-column: 2 / span 2; }
+  .home-page .category-card:nth-child(5),
+  .home-page .why-item:nth-child(5) { grid-column: 4 / span 2; }
+  .hero-inner { gap: 36px; }
+  .about-grid { gap: 40px; }
+}
+
 @media (max-width: 900px) {
   :root {
     --nav-height: 64px;
@@ -12,6 +26,11 @@
     --section-heading-gap: 24px;
     --grid-gap: 16px;
   }
+  .home-page {
+    --section-space: 56px;
+    --section-heading-gap: 30px;
+  }
+  .home-page .section-title { font-size: clamp(1.75rem, 4vw, 2rem); }
 
   .nav-logo img { width: min(230px, calc(100vw - 88px)); }
   .nav-toggle {
@@ -142,18 +161,23 @@
   .navbar.open .nav-overlay { display: block; }
 
   /* Hero */
-  .hero { padding-block: 40px; min-height: auto; }
-  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-  .hero-title { font-size: 2.5rem; }
-  .hero-sub { font-size: 1.05rem; }
-  .hero-bg-img { display: none; }
-  .hero-prod-stack { flex-direction: row; width: 100%; gap: 12px; }
-  .hero-prod-img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: cover; border-radius: 14px; }
+  .home-page .hero { padding-block: 48px 52px; }
+  .home-page .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .home-page .hero-text { max-width: 640px; }
+  .home-page .hero-title { font-size: clamp(2.1rem, 5.5vw, 2.75rem); }
+  .home-page .hero-sub { font-size: 1rem; max-width: 600px; }
+  .home-page .hero-photo-wrap { aspect-ratio: 16 / 9; }
+  .home-page .hero-photo { object-position: 56% 56%; }
 
   /* Grids reflow */
-  :is(.category-grid, .services-grid, .why-grid, .contact-cards, .footer-top) {
+  :is(.services-grid, .footer-top) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .services-home .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .home-page .about-img { aspect-ratio: 16 / 10; }
+  .home-page .featured .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-grid { gap: 18px; }
 
   /* Products hero and toolbar */
@@ -175,6 +199,12 @@
     --card-padding: 16px;
     --panel-padding: 20px;
   }
+  .home-page {
+    --section-space: 44px;
+    --section-heading-gap: 24px;
+  }
+  .home-page .section-title { font-size: clamp(1.55rem, 5.6vw, 1.85rem); }
+  .home-page .section-desc { margin-top: 12px; font-size: 0.94rem; line-height: 1.65; }
 
   /* Pages */
   .page-header-title { font-size: 2.15rem; }
@@ -186,6 +216,17 @@
   :is(.category-grid, .services-grid, .why-grid, .contact-cards, .contact-page-cards, .about-grid, .about-page-grid) {
     grid-template-columns: minmax(0, 1fr);
   }
+  .home-page .category-grid,
+  .home-page .why-grid,
+  .home-page .contact-cards,
+  .home-page .services-home .services-grid,
+  .home-page .featured .product-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-page .category-card,
+  .home-page .category-card:nth-child(4),
+  .home-page .category-card:nth-child(5),
+  .home-page .why-item,
+  .home-page .why-item:nth-child(4),
+  .home-page .why-item:nth-child(5) { grid-column: auto; }
   .product-grid { gap: 16px; }
   .about-grid, .about-page-grid { gap: 24px; }
   .footer-top { padding-block: 40px 24px; }
@@ -233,14 +274,35 @@
   /* About page */
   .about-page-img img { height: 220px; }
 
-  /* Why choose us: compact icon-and-label rows on phones */
-  .why-choose .section-title { font-size: clamp(1.375rem, 5vw, 1.875rem); }
-  .why-grid { gap: 12px; }
-  .why-item { flex-direction: row; align-items: center; }
-  .why-item i { flex: 0 0 24px; font-size: 1.25rem; text-align: center; }
+  /* Why choose us */
+  .home-page .why-choose { padding-block: 52px; }
+  .home-page .why-grid { gap: 12px; }
+  .home-page .why-item { flex-direction: column; align-items: flex-start; padding: 18px; gap: 10px; }
+  .home-page .why-choose .section-title { font-size: clamp(1.55rem, 5.6vw, 1.85rem); }
+  .home-page .why-icon { flex-basis: 40px; width: 40px; height: 40px; }
 
   /* About (home) */
-  .about-desc { font-size: 0.9rem; }
+  .home-page .about-grid { gap: 24px; }
+  .home-page .about-img { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .home-page .about-desc { font-size: 0.93rem; margin-bottom: 20px; }
+  .home-page .about-list { gap: 14px; margin-bottom: 24px; }
+  .home-page .about-list-icon { flex-basis: 38px; width: 38px; height: 38px; }
+  .home-page .about-badge { left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 10px 12px; gap: 9px; border-radius: 12px; }
+  .home-page .about-badge-icon { flex-basis: 32px; width: 32px; height: 32px; }
+  .home-page .about-badge-text strong { font-size: 0.8rem; }
+  .home-page .about-badge-text span { font-size: 0.72rem; }
+
+  /* Services (home) */
+  .home-page .services-home .service-card { padding: 20px; }
+  .home-page .services-home .service-card-top { margin-bottom: 14px; }
+  .home-page .services-note { margin-top: 18px; padding: 12px 14px; font-size: 0.79rem; }
+
+  /* FAQ (home) */
+  .home-page .faq-item summary { padding: 15px 16px; font-size: 0.9rem; gap: 12px; }
+  .home-page .faq-answer { padding: 0 16px 16px; }
+  .home-page .faq-answer p { font-size: 0.86rem; line-height: 1.65; }
+  .home-page .faq-icon { flex-basis: 28px; width: 28px; height: 28px; font-size: 0.68rem; }
+  .home-page .faq-help { margin-top: 18px; font-size: 0.85rem; }
 
   /* Contact page form */
   .contact-form-actions { flex-direction: column; }
@@ -250,7 +312,9 @@
   .contact-page-card { flex-direction: column; align-items: flex-start; }
 
   /* Home contact */
-  .contact-actions { flex-direction: column; }
+  .home-page .contact-actions { flex-direction: column; }
+  .home-page .contact-actions .btn { width: 100%; white-space: normal; text-align: center; }
+  .home-page .contact-card { padding: 18px; }
 
   /* Floating helpers */
   .back-to-top { right: 16px; bottom: 74px; }
@@ -269,21 +333,26 @@
 
   /* Category cards */
   .category-card { border-radius: 16px; }
-  .category-card img { height: 150px; }
+  .category-card-body { padding: 16px; }
 
   /* Hero */
-  .hero { padding-block: 32px; }
-  .hero-title { font-size: 2rem; }
-  .hero-sub { font-size: 0.95rem; }
-  .hero-ctas { flex-direction: column; }
-  .hero-ctas .btn { width: 100%; white-space: normal; text-align: center; }
-  .hero-prod-stack { gap: 8px; }
-  .hero-prod-img { border-radius: 10px; }
+  .home-page .hero { padding-block: 32px 36px; }
+  .home-page .hero-inner { gap: 24px; }
+  .home-page .hero-eyebrow { font-size: 0.66rem; padding: 5px 10px; margin-bottom: 12px; letter-spacing: 0.7px; }
+  .home-page .hero-title { font-size: clamp(1.72rem, 7.2vw, 2.15rem); }
+  .home-page .hero-sub { font-size: 0.93rem; line-height: 1.65; margin-top: 14px; }
+  .home-page .hero-ctas { margin-top: 22px; gap: 10px; }
+  .home-page .hero-ctas .btn { flex: 1 1 auto; min-height: 44px; padding: 10px 16px; font-size: 0.86rem; }
+  .home-page .hero-meta { margin-top: 18px; gap: 6px 14px; font-size: 0.78rem; }
+  .home-page .hero-photo-wrap { aspect-ratio: 16 / 10; border-width: 4px; border-radius: 18px; }
+  .home-page .hero-photo-card { left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 9px 11px; gap: 9px; border-radius: 12px; }
+  .home-page .hero-photo-card-icon { flex-basis: 32px; width: 32px; height: 32px; font-size: 0.85rem; }
+  .home-page .hero-photo-card-text strong { font-size: 0.78rem; }
+  .home-page .hero-photo-card-text span { font-size: 0.7rem; }
 }
 
 @media (max-width: 420px) {
   .page-header-title { font-size: 1.85rem; }
-  .hero-title { font-size: 1.7rem; }
   .products-hero .page-header-title { font-size: 1.75rem; }
 }
 
