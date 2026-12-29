@@ -219,8 +219,9 @@
   .back-to-top { right: 16px; bottom: 74px; }
 
   /* Product cards */
-  .product-card { border-radius: 12px; }
+  .product-card { border-radius: 12px; height: 100%; }
   .product-card img { height: 150px; }
+  .product-actions .btn { padding: 10px 10px; font-size: 0.8rem; }
 
   /* Category cards */
   .category-card { border-radius: 16px; }
@@ -241,6 +242,8 @@
   .hero-title { font-size: 1.7rem; }
   .product-modal-body { grid-template-columns: minmax(0, 1fr); }
   .product-modal-img { height: 180px; min-height: 0; }
+  .product-actions { flex-direction: column; }
+  .product-actions .btn { width: 100%; }
 }
 
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
