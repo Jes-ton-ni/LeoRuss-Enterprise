@@ -77,14 +77,18 @@ function isInquirePrice(product) {
   return !product.price || /inquire/i.test(product.price);
 }
 
+function productFallbackImage(product) {
+  return product.fallbackImage || categoryImage(product.category) || 'assets/images/logo-mark.svg';
+}
+
 function renderProductCard(product) {
   const inquireButton = isInquirePrice(product)
-    ? '<a class="btn btn-blue-outline product-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Inquire on Facebook</a>'
+    ? '<a class="btn btn-blue-outline product-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> <span>Inquire on Facebook</span></a>'
     : '';
   return [
     '<article class="product-card" data-product-id="' + product.id + '">',
       '<div class="product-card-media">',
-        '<img class="product-card-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+        '<img class="product-card-img" src="' + product.image + '" data-fallback="' + productFallbackImage(product) + '" alt="' + product.name + '" loading="lazy" decoding="async">',
       '</div>',
       '<div class="product-card-body">',
         '<span class="product-tag">' + categoryLabel(product.category) + '</span>',
@@ -93,7 +97,7 @@ function renderProductCard(product) {
         '<div class="product-footer">',
           '<span class="product-price">' + (product.price || 'Inquire for Price') + '</span>',
           '<div class="product-actions">',
-            '<button type="button" class="btn btn-blue view-details" data-id="' + product.id + '">View Details</button>',
+            '<button type="button" class="btn btn-blue view-details" data-id="' + product.id + '"><i class="fas fa-eye" aria-hidden="true"></i> <span>View Details</span></button>',
             inquireButton,
           '</div>',
         '</div>',
@@ -106,6 +110,16 @@ function attachProductListeners(root) {
   root.querySelectorAll('.view-details').forEach(button => {
     button.addEventListener('click', () => openProductModal(button.dataset.id));
   });
+  root.querySelectorAll('.product-card-img').forEach(img => {
+    img.addEventListener('error', () => {
+      const fallback = img.dataset.fallback;
+      if (fallback && !img.src.endsWith(fallback)) {
+        img.src = fallback;
+      } else {
+        img.style.visibility = 'hidden';
+      }
+    }, { once: true });
+  });
 }
 
 function updateProductCount(count, filter, query) {
@@ -115,6 +129,17 @@ function updateProductCount(count, filter, query) {
   if (filter && filter !== 'all') parts.push('in ' + categoryLabel(filter));
   if (query && query.trim()) parts.push('matching "' + query.trim() + '"');
   countEl.textContent = 'Showing ' + parts.join(' ');
+}
+
+function updateCategoryUrl(filter) {
+  try {
+    const url = new URL(window.location.href);
+    if (filter && filter !== 'all') url.searchParams.set('category', filter);
+    else url.searchParams.delete('category');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (error) {
+    /* Ignore URL updates in environments that disallow them. */
+  }
 }
 
 function resetProductFilters() {
@@ -127,6 +152,7 @@ function resetProductFilters() {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.toggle('active', (btn.dataset.categoryFilter || 'all') === 'all');
   });
+  updateCategoryUrl('all');
   renderProductGrid('product-grid', { filter: 'all', query: '' });
   if (input) input.focus();
 }
@@ -178,14 +204,24 @@ function initCategoryFilters() {
   const grid = document.getElementById('product-grid');
   if (!bar || !grid) return;
   const buttons = bar.querySelectorAll('.filter-btn');
+  const requested = new URLSearchParams(window.location.search).get('category') || 'all';
+  const initialFilter = (requested === 'all' || PRODUCT_CATEGORIES.some(c => c.id === requested)) ? requested : 'all';
+  currentFilter = initialFilter;
   buttons.forEach(button => {
+    button.classList.toggle('active', (button.dataset.categoryFilter || 'all') === initialFilter);
+    button.setAttribute('aria-pressed', (button.dataset.categoryFilter || 'all') === initialFilter ? 'true' : 'false');
     button.addEventListener('click', () => {
       currentFilter = button.dataset.categoryFilter || 'all';
       renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
-      buttons.forEach(b => b.classList.toggle('active', b === button));
+      buttons.forEach(b => {
+        const isActive = b === button;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      updateCategoryUrl(currentFilter);
     });
   });
-  renderProductGrid(grid.id, { filter: 'all' });
+  renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
 }
 
 function initProductSearch() {
@@ -239,7 +275,7 @@ function openProductModal(productId) {
       '</div>',
       '<div class="product-modal-body">',
         '<div class="product-modal-media">',
-          '<img class="product-modal-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+          '<img class="product-modal-img" src="' + product.image + '" data-fallback="' + productFallbackImage(product) + '" alt="' + product.name + '" loading="lazy" decoding="async">',
         '</div>',
         '<div class="product-modal-info">',
           '<span class="product-tag">' + categoryLabel(product.category) + '</span>',
@@ -252,6 +288,13 @@ function openProductModal(productId) {
     '</div>'
   ].join('');
   document.body.appendChild(overlay);
+  const modalImg = overlay.querySelector('.product-modal-img');
+  if (modalImg) {
+    modalImg.addEventListener('error', () => {
+      const fallback = modalImg.dataset.fallback;
+      if (fallback && !modalImg.src.endsWith(fallback)) modalImg.src = fallback;
+    }, { once: true });
+  }
   overlay.addEventListener('click', e => { if (e.target === overlay) closeProductModal(); });
   overlay.querySelector('.product-modal-close').addEventListener('click', closeProductModal);
   productModalOverlay = overlay;
@@ -278,7 +321,7 @@ function renderImageGallery(containerId) {
   const images = getGalleryImages();
   container.innerHTML = images.map((src, i) => [
     '<div class="gallery-item" tabindex="0" role="button" aria-label="View product image ' + (i + 1) + '" data-index="' + i + '">',
-      '<img src="' + src + '" alt="Pool product image ' + (i + 1) + '" loading="lazy">',
+      '<img src="' + src + '" alt="Pool product image ' + (i + 1) + '" loading="lazy" decoding="async">',
       '<div class="gallery-item-overlay"><span class="gallery-item-icon"><i class="fas fa-expand-alt"></i></span></div>',
     '</div>'
   ].join('')).join('');
