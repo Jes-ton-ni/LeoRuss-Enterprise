@@ -132,11 +132,14 @@ function initProductModalEsc() {
 }
 
 function initActiveNav() {
-  const path = (location.pathname || '/').split('?')[0].replace(/\/+$/, '');
-  const last = path.split('/').pop() || '';
-  const current = /\.[a-z]+$/i.test(last) ? last : 'index.html';
+  const normalize = value => {
+    const segment = (value || '').split('?')[0].split('#')[0].split('/').pop() || '';
+    const name = segment.replace(/\.html$/i, '');
+    return (!name || name === '.' || name === 'index') ? 'index' : name;
+  };
+  const current = normalize(location.pathname || '/');
   document.querySelectorAll('.nav-links a').forEach(a => {
-    const target = ((a.getAttribute('href') || '').split('?')[0].split('#')[0].split('/').pop() || '') || 'index.html';
+    const target = normalize(a.getAttribute('href'));
     const isActive = target === current;
     a.classList.toggle('active', isActive);
     if (isActive) a.setAttribute('aria-current', 'page');
