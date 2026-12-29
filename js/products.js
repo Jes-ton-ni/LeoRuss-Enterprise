@@ -10,6 +10,7 @@
    =========================================================== */
 
 const FACEBOOK_URL = 'https://www.facebook.com/leoruss.enterprise';
+const PRODUCT_CONTACT_EMAIL = 'leorussbuilders2022@gmail.com';
 
 const PRODUCT_CATEGORIES = [
   { id: 'pool-chemicals', label: 'Pool Chemicals', image: 'assets/images/categories/pool-chemicals.svg', description: 'Chlorine tablets, pH testers, shock treatments, algicides and more.' },
@@ -82,7 +83,9 @@ function renderProductCard(product) {
     : '';
   return [
     '<article class="product-card" data-product-id="' + product.id + '">',
-      '<img class="product-card-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+      '<div class="product-card-media">',
+        '<img class="product-card-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+      '</div>',
       '<div class="product-card-body">',
         '<span class="product-tag">' + categoryLabel(product.category) + '</span>',
         '<h3 class="product-name">' + product.name + '</h3>',
@@ -90,7 +93,7 @@ function renderProductCard(product) {
         '<div class="product-footer">',
           '<span class="product-price">' + (product.price || 'Inquire for Price') + '</span>',
           '<div class="product-actions">',
-            '<button class="btn btn-blue view-details" data-id="' + product.id + '">View Details</button>',
+            '<button type="button" class="btn btn-blue view-details" data-id="' + product.id + '">View Details</button>',
             inquireButton,
           '</div>',
         '</div>',
@@ -103,6 +106,29 @@ function attachProductListeners(root) {
   root.querySelectorAll('.view-details').forEach(button => {
     button.addEventListener('click', () => openProductModal(button.dataset.id));
   });
+}
+
+function updateProductCount(count, filter, query) {
+  const countEl = document.getElementById('product-count');
+  if (!countEl) return;
+  const parts = [count === 1 ? '1 product' : count + ' products'];
+  if (filter && filter !== 'all') parts.push('in ' + categoryLabel(filter));
+  if (query && query.trim()) parts.push('matching "' + query.trim() + '"');
+  countEl.textContent = 'Showing ' + parts.join(' ');
+}
+
+function resetProductFilters() {
+  currentFilter = 'all';
+  currentQuery = '';
+  const input = document.getElementById('product-search');
+  if (input) input.value = '';
+  const clear = document.getElementById('product-search-clear');
+  if (clear) clear.hidden = true;
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('active', (btn.dataset.categoryFilter || 'all') === 'all');
+  });
+  renderProductGrid('product-grid', { filter: 'all', query: '' });
+  if (input) input.focus();
 }
 
 function renderProductGrid(containerId, options) {
@@ -121,10 +147,20 @@ function renderProductGrid(containerId, options) {
         p.description.toLowerCase().includes(q);
     });
   if (!products.length) {
-    container.innerHTML = '<p class="no-results">No products match your selection.</p>';
+    container.innerHTML = [
+      '<div class="no-results">',
+        '<span class="no-results-icon" aria-hidden="true"><i class="fas fa-search"></i></span>',
+        '<h3>No products found</h3>',
+        '<p>We could not find any products matching your search or category. Try a different term or view all products.</p>',
+        '<button type="button" class="btn btn-blue reset-filters-btn">View All Products</button>',
+      '</div>'
+    ].join('');
+    const resetButton = container.querySelector('.reset-filters-btn');
+    if (resetButton) resetButton.addEventListener('click', resetProductFilters);
   } else {
     container.innerHTML = products.map(renderProductCard).join('');
   }
+  updateProductCount(products.length, filter, query);
   attachProductListeners(container);
   return products;
 }
@@ -155,17 +191,42 @@ function initCategoryFilters() {
 function initProductSearch() {
   const input = document.getElementById('product-search');
   if (!input) return;
-  input.addEventListener('input', () => {
+  const clear = document.getElementById('product-search-clear');
+  const syncClear = () => { if (clear) clear.hidden = !input.value; };
+  const applySearch = () => {
     currentQuery = input.value;
+    syncClear();
     const grid = document.getElementById('product-grid');
     if (grid) renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
-  });
+  };
+  input.addEventListener('input', applySearch);
+  if (clear) {
+    clear.addEventListener('click', () => {
+      input.value = '';
+      applySearch();
+      input.focus();
+    });
+  }
+  syncClear();
 }
 
 function openProductModal(productId) {
   closeProductModal();
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
+  const subject = 'Leoruss Water Treatment and Supply Services – Inquiry: ' + product.name;
+  const body = 'Hello Leoruss Enterprise,\n\nI would like to inquire about: ' + product.name + '.\n\nPlease share pricing and availability.\n\nThank you.';
+  const mailto = 'mailto:' + PRODUCT_CONTACT_EMAIL +
+    '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body);
+  const inquiryActions = isInquirePrice(product)
+    ? [
+        '<div class="product-modal-actions">',
+          '<a class="btn btn-blue product-modal-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Inquire on Facebook</a>',
+          '<a class="btn btn-blue-outline" href="' + mailto + '"><i class="fas fa-envelope"></i> Email Inquiry</a>',
+        '</div>'
+      ].join('')
+    : '';
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
   overlay.setAttribute('role', 'dialog');
@@ -174,18 +235,18 @@ function openProductModal(productId) {
     '<div class="product-modal">',
       '<div class="product-modal-head">',
         '<span class="product-modal-title">Product Details</span>',
-        '<button class="product-modal-close" aria-label="Close"><i class="fas fa-times"></i></button>',
+        '<button type="button" class="product-modal-close" aria-label="Close"><i class="fas fa-times"></i></button>',
       '</div>',
       '<div class="product-modal-body">',
-        '<img class="product-modal-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+        '<div class="product-modal-media">',
+          '<img class="product-modal-img" src="' + product.image + '" alt="' + product.name + '" loading="lazy">',
+        '</div>',
         '<div class="product-modal-info">',
           '<span class="product-tag">' + categoryLabel(product.category) + '</span>',
           '<h2 class="product-modal-name">' + product.name + '</h2>',
           '<p class="product-modal-desc">' + product.description + '</p>',
           '<div class="product-modal-price">' + (product.price || 'Inquire for Price') + '</div>',
-          (isInquirePrice(product)
-            ? '<a class="btn btn-blue-outline product-modal-inquire" href="' + FACEBOOK_URL + '" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Inquire on Facebook</a>'
-            : ''),
+          inquiryActions,
         '</div>',
       '</div>',
     '</div>'

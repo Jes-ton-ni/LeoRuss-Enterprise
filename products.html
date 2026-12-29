@@ -37,25 +37,40 @@
   <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 </header>
 
-<section class="page-header">
-  <p class="page-header-tag">All You Need for a Perfect Swimming Pool</p>
-  <h1 class="page-header-title">Our Products</h1>
-  <p class="page-header-desc">Discover chemicals, equipment, accessories, lighting, and fittings for your swimming pool.</p>
+<section class="page-header products-hero">
+  <div class="products-hero-inner">
+    <div class="products-hero-text">
+      <p class="page-header-tag">All You Need for a Perfect Swimming Pool</p>
+      <h1 class="page-header-title">Pool Supplies &amp; Equipment</h1>
+      <p class="page-header-desc">Discover quality chemicals, equipment, accessories, lighting, and fittings for your swimming pool, with friendly help from Leoruss Enterprise.</p>
+      <ul class="products-hero-points">
+        <li><i class="fas fa-check-circle"></i> Trusted pool products</li>
+        <li><i class="fas fa-comments"></i> Easy inquiry via Facebook or email</li>
+      </ul>
+    </div>
+    <div class="products-hero-visual" aria-hidden="true">
+      <img src="assets/images/hero-pool.svg" alt="">
+    </div>
+  </div>
 </section>
 
 <section class="section product-controls" id="product-controls">
-  <div id="filter-bar" class="filter-bar">
-    <button class="filter-btn active" data-category-filter="all"><i class="fas fa-th"></i> All</button>
-    <button class="filter-btn" data-category-filter="pool-chemicals"><i class="fas fa-flask"></i> Pool Chemicals</button>
-    <button class="filter-btn" data-category-filter="led-pool-lights"><i class="fas fa-lightbulb"></i> LED Pool Lights</button>
-    <button class="filter-btn" data-category-filter="pool-cleaning"><i class="fas fa-broom"></i> Pool Cleaning</button>
-    <button class="filter-btn" data-category-filter="pool-equipment"><i class="fas fa-wrench"></i> Pool Equipment</button>
-    <button class="filter-btn" data-category-filter="pool-fittings"><i class="fas fa-link"></i> Pool Fittings</button>
+  <div class="products-toolbar">
+    <div class="product-search">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="search" id="product-search" placeholder="Search products..." aria-label="Search products">
+      <button type="button" class="search-clear" id="product-search-clear" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter products by category">
+      <button type="button" class="filter-btn active" data-category-filter="all"><i class="fas fa-th"></i> All</button>
+      <button type="button" class="filter-btn" data-category-filter="pool-chemicals"><i class="fas fa-flask"></i> Pool Chemicals</button>
+      <button type="button" class="filter-btn" data-category-filter="led-pool-lights"><i class="fas fa-lightbulb"></i> LED Pool Lights</button>
+      <button type="button" class="filter-btn" data-category-filter="pool-cleaning"><i class="fas fa-broom"></i> Pool Cleaning</button>
+      <button type="button" class="filter-btn" data-category-filter="pool-equipment"><i class="fas fa-wrench"></i> Pool Equipment</button>
+      <button type="button" class="filter-btn" data-category-filter="pool-fittings"><i class="fas fa-link"></i> Pool Fittings</button>
+    </div>
   </div>
-  <div class="product-search">
-    <i class="fas fa-search"></i>
-    <input type="search" id="product-search" placeholder="Search products..." aria-label="Search products">
-  </div>
+  <p class="products-count" id="product-count" aria-live="polite"></p>
 </section>
 
 <section class="section featured product-page" id="product-list" data-reveal>
@@ -64,7 +79,9 @@
 
 <section class="section gallery-wrap" id="product-gallery-section" data-reveal>
   <div class="section-head">
+    <p class="section-sub">A Closer Look</p>
     <h2 class="section-title">Product Gallery</h2>
+    <p class="section-desc">Browse images of the pool supplies and equipment we carry. Select an image to view it larger.</p>
   </div>
   <div class="container gallery-grid" id="product-gallery"></div>
 </section>
