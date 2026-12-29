@@ -765,8 +765,7 @@ section { position: relative; }
 
 /* ---------------- Contact page map ---------------- */
 .contact-map {
-  max-width: 960px;
-  margin: 0 auto;
+  width: 100%;
   background: var(--white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -777,9 +776,13 @@ section { position: relative; }
 .contact-map iframe {
   display: block;
   width: 100%;
-  height: 450px;
+  height: clamp(450px, 70vh, 720px);
   border: 0;
   border-radius: var(--radius);
+}
+@media (max-width: 640px) {
+  .contact-map { padding: var(--card-padding); }
+  .contact-map iframe { height: clamp(360px, 65vh, 520px); }
 }
 
 /* ---------------- Contact page note ---------------- */
