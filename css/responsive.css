@@ -240,7 +240,7 @@
   .product-card { border-radius: 12px; }
   .product-card-media { padding: 10px; }
   .product-card-body { padding: 16px; }
-  .product-actions .btn { padding: 10px 10px; font-size: 0.8rem; }
+  .product-actions .btn { padding: 7px 8px; font-size: 0.76rem; }
 
   /* Product details modal */
   .product-modal-body { grid-template-columns: minmax(0, 1fr); }
