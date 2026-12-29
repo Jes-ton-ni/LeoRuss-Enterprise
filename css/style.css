@@ -422,7 +422,6 @@ section { position: relative; }
 .contact-val .placeholder { color: #999; font-style: italic; }
 .contact-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center; }
 .contact-actions .btn { width: auto; }
-.contact-more { display: block; width: fit-content; max-width: 100%; margin: 16px auto 0; text-align: center; white-space: normal; }
 
 /* ---------------- Products page ---------------- */
 .page-header { text-align: center; padding-block: calc(var(--section-space) * 2) var(--section-space); }
