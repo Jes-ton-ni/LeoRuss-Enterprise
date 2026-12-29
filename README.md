@@ -56,6 +56,15 @@ The website is 100% static: no build step, no backend, no server configuration. 
 - Open `index.html` directly in a browser, or
 - Use any static server, e.g. VS Code's *Live Server* extension → "Live Preview" on `index.html`.
 
+## Homepage preview screenshots
+
+Final desktop (1440px) and mobile (375px) captures are saved in `screenshots/`:
+
+- `screenshots/homepage-hero-desktop.png` — desktop hero and navigation
+- `screenshots/homepage-desktop.jpg` — full desktop homepage
+- `screenshots/homepage-hero-mobile.png` — mobile hero and navigation
+- `screenshots/homepage-mobile.jpg` — full mobile homepage
+
 ## Assets to replace later
 
 - `assets/images/logo.svg` — horizontal Leoruss logo used in the header, drawer and footer
@@ -67,6 +76,7 @@ The website is 100% static: no build step, no backend, no server configuration. 
 - `assets/images/categories/*.svg` — illustrative graphics for the 5 product categories, cropped consistently across the category cards
 - `assets/images/home-hero-pool.jpg` — illustrative stock photo of a swimming pool (not a LeoRuss project). Source: Pexels photo 8134748, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real project photo when available.
 - `assets/images/home-about-pool.jpg` — illustrative stock photo of a residential pool (not a LeoRuss project). Source: Pexels photo 33404118, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real business or installation photo when available.
+- `assets/images/image-fallback.svg` — lightweight branded placeholder used automatically if a homepage photo or category illustration fails to load.
 
 ## Contact
 

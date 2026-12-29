@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Leoruss Water Treatment and Supply Services image placeholder">
+  <defs>
+    <linearGradient id="fb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF5FD"/>
+      <stop offset="1" stop-color="#F8FCFF"/>
+    </linearGradient>
+    <linearGradient id="fb-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8E3F8"/>
+      <stop offset="1" stop-color="#398ACB"/>
+    </linearGradient>
+    <linearGradient id="fb-drop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#398ACB"/>
+      <stop offset="1" stop-color="#07558D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#fb-bg)"/>
+  <circle cx="660" cy="110" r="120" fill="#B8E3F8" opacity="0.4"/>
+  <circle cx="120" cy="390" r="90" fill="#398ACB" opacity="0.08"/>
+  <path d="M0 390 C120 372 210 410 330 392 C450 374 590 410 800 382 L800 500 L0 500 Z" fill="url(#fb-water)" opacity="0.92"/>
+  <path d="M0 414 C130 396 220 432 350 414 C470 398 610 430 800 406" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <g transform="translate(400 168)">
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" stroke="#B9D8EC" stroke-width="2"/>
+    <path d="M0 -32 C0 -32 -28 4 -28 22 A28 28 0 0 0 28 22 C28 4 0 -32 0 -32 Z" fill="url(#fb-drop)"/>
+    <path d="M-13 24 A13 13 0 0 0 0 37" fill="none" stroke="#B8E3F8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="272" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" fill="#07558D">LEORUSS WATER TREATMENT</text>
+  <text x="400" y="304" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" fill="#07558D">AND SUPPLY SERVICES</text>
+  <text x="400" y="342" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#5B6B7E">Image currently unavailable — please check back soon.</text>
+</svg>

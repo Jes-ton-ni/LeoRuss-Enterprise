@@ -7,10 +7,15 @@
      - Back-to-top button
      - Product details modal escape-close
      - FAQ accordion (one answer open at a time)
+     - Image fallback handling
      - Footer copyright year
    =========================================================== */
 
 const pageScrollLocks = new Set();
+
+function prefersReducedMotion() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 function setPageScrollLocked(source, locked) {
   if (locked) pageScrollLocks.add(source);
@@ -81,7 +86,7 @@ function initSmoothScroll() {
       if (!target) return;
       event.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   });
 }
@@ -117,8 +122,13 @@ function initBackToTop() {
   window.addEventListener('scroll', update);
   update();
   button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
+}
+
+function initImageFallbacks() {
+  if (typeof attachImageFallback !== 'function') return;
+  document.querySelectorAll('img[data-fallback]').forEach(attachImageFallback);
 }
 
 function initFooterYear() {
@@ -173,6 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initFooterYear();
   initFaqAccordion();
+  initImageFallbacks();
   initProductModalEsc();
   if (typeof renderFeaturedProducts === 'function') renderFeaturedProducts();
   if (typeof initCategoryFilters === 'function') initCategoryFilters();

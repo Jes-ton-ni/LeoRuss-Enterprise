@@ -122,6 +122,7 @@ function attachImageFallback(img) {
     }
   };
   img.addEventListener('error', onError);
+  if (img.loading !== 'lazy' && img.getAttribute('src') && img.complete && img.naturalWidth === 0) onError();
 }
 
 function renderProductCard(product) {
