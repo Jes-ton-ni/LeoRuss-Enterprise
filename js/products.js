@@ -180,10 +180,10 @@ const PRODUCT_GALLERY = [
     description: 'PVC unions, couplings, elbows, and replacement fittings.',
     alt: 'Illustration of PVC pool fittings and plumbing parts',
     category: 'pool-fittings' },
-  { image: 'assets/images/home-about-pool.jpg',
+  { image: 'assets/images/pool-setting.jpg',
     title: 'Pool Setting Inspiration',
     description: 'Illustrative poolside setting for planning your next pool project.',
-    alt: 'Illustrative photo of a clean residential swimming pool with patio seating',
+    alt: 'Illustrative photo of a sunny pool deck overlooking the sea',
     fallback: PRODUCT_FALLBACK_IMAGE }
 ];
 

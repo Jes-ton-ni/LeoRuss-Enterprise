@@ -107,7 +107,8 @@ function initSmoothScroll() {
       const target = document.getElementById(targetId);
       if (!target) return;
       event.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 70;
+      const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 76;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight - 8);
       window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   });
