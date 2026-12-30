@@ -1,10 +1,10 @@
-/* ===========================================================
-   Leoruss Water Treatment and Supply Services — responsive.css
+﻿/* ===========================================================
+   Leoruss Water Treatment and Supply Services â€” responsive.css
    Mobile & tablet adjustments:
-     - ≤1100px: condensed grids, unified panel dividers
-     - ≤900px: mobile nav drawer, stacked heroes, 2-column grids
-     - ≤640px: compact mobile cards, single-column sections
-     - ≤359px: single-column gallery, tighter product cards
+     - â‰¤1100px: condensed grids, unified panel dividers
+     - â‰¤900px: mobile nav drawer, stacked heroes, 2-column grids
+     - â‰¤640px: compact mobile cards, single-column sections
+     - â‰¤359px: single-column gallery, tighter product cards
    Breakpoints align with tokens in style.css.
    =========================================================== */
 
@@ -330,7 +330,7 @@
   .product-grid,
   .home-page .featured .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .product-card { border-radius: 14px; }
-  .product-card-media { padding: 0; aspect-ratio: 14 / 10; }
+  .product-card-media { padding: 0; aspect-ratio: 14 / 9; }
   .product-card-body { padding: 12px 12px 14px; }
   .product-tag { font-size: 0.56rem; padding: 3px 8px; margin-bottom: 6px; letter-spacing: 0.4px; }
   .product-name { font-size: 0.9rem; line-height: 1.32; margin-bottom: 5px; }
@@ -430,3 +430,4 @@
   .nav-menu,
   .navbar.open .nav-menu { transition: none; }
 }
+

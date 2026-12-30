@@ -1762,8 +1762,29 @@ select:focus-visible {
 .page-hero + .section,
 .page-hero + .product-controls { padding-block-start: 36px; }
 
+/* Homepage content bands reach the screen edges like the inner pages */
+.home-page .featured,
+.home-page .services-home,
+.home-page .contact-section {
+  max-width: none;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+}
+.home-page .featured > :is(.section-head, .product-grid, .all-products-link),
+.home-page .services-home > :is(.section-head, .services-grid),
+.home-page .contact-section > :is(.section-head, .contact-cards, .contact-actions) {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
 .cta-section { background: var(--white); }
-.contact-section + .cta-section { padding-block-start: 0; background: var(--gray); }
+.contact-section + .cta-section {
+  max-width: none;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  padding-block-start: 0;
+  background: var(--gray);
+}
 .cta-panel {
   position: relative;
   overflow: hidden;
@@ -2339,7 +2360,7 @@ select:focus-visible {
 @media (max-width: 900px) {
   .page-hero { padding-block: 44px 52px; }
   .page-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .page-hero-panel { max-width: 580px; width: 100%; }
+  .page-hero-panel { max-width: none; width: 100%; }
   .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .faq-head { position: static; }
   .faq-head .section-desc { max-width: 60ch; }
@@ -2385,7 +2406,8 @@ select:focus-visible {
   .services-page .service-card { padding: 20px; }
   .services-page .service-card-feature { padding: 24px 20px; }
   .services-page .service-card-feature h3 { font-size: 1.3rem; }
-  .services-page .service-card-feature .service-card-actions { flex-direction: column; margin-top: 16px; }
+  .services-page .service-card-feature .service-card-actions { flex-direction: column; flex-wrap: nowrap; margin-top: 16px; }
+  .services-page .service-card-feature .service-card-btn { flex: 0 0 auto; width: 100%; }
   .services-page .service-card-actions { gap: 8px; }
   .services-page .service-card-btn { flex: 1 1 100%; min-height: 42px; }
   .services-note { margin-top: 18px; padding: 12px 14px; font-size: 0.8rem; }
