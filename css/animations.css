@@ -49,7 +49,8 @@
 .faq-item[open] .faq-answer { animation: faqReveal 0.25s ease-out; }
 
 /* ---------------- Subtle hover motion ---------------- */
-.btn, .product-card, .category-card, .service-card, .why-item, .gallery-item { transition: var(--transition); }
+.btn, .product-card, .category-card, .service-card, .why-item, .gallery-item,
+.range-card, .value-card, .contact-info-card { transition: var(--transition); }
 
 /* ---------------- Reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce) {

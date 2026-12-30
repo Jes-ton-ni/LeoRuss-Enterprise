@@ -2,12 +2,13 @@
    Leoruss Water Treatment and Supply Services — js/main.js
    Shared frontend behaviors:
      - Sticky navigation (mobile drawer + overlay)
+     - Active navigation state
      - Smooth scrolling between sections
      - Scroll-reveal animations
      - Back-to-top button
-     - Product details modal escape-close
      - FAQ accordion (one answer open at a time)
-     - Image fallback handling
+     - Shared image fallback handling
+     - Product modal escape-close helper
      - Footer copyright year
    =========================================================== */
 
@@ -21,6 +22,23 @@ function setPageScrollLocked(source, locked) {
   if (locked) pageScrollLocks.add(source);
   else pageScrollLocks.delete(source);
   document.documentElement.classList.toggle('page-scroll-locked', pageScrollLocks.size > 0);
+}
+
+/* Swap a missing image for its declared fallback, then hide it if the
+   fallback is missing too. Shared by static pages and product scripts. */
+function attachImageFallback(img) {
+  if (!img) return;
+  const onError = () => {
+    const fallback = img.dataset.fallback;
+    if (fallback && !img.src.endsWith(fallback)) {
+      img.src = fallback;
+    } else {
+      img.removeEventListener('error', onError);
+      img.style.visibility = 'hidden';
+    }
+  };
+  img.addEventListener('error', onError);
+  if (img.getAttribute('src') && img.complete && img.naturalWidth === 0) onError();
 }
 
 function initNav() {
@@ -40,6 +58,7 @@ function initNav() {
     navbar.classList.add('open');
     setPageScrollLocked('nav', true);
     toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close main menu');
     navClose.focus({ preventScroll: true });
   };
   const closeMenu = () => {
@@ -47,6 +66,7 @@ function initNav() {
     navbar.classList.remove('open');
     setPageScrollLocked('nav', false);
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open main menu');
     menu.inert = mobile.matches;
     if (wasOpen && mobile.matches) toggle.focus({ preventScroll: true });
   };
@@ -64,7 +84,9 @@ function initNav() {
     if (!navbar.classList.contains('open')) return;
     if (e.key === 'Escape') closeMenu();
     if (e.key === 'Tab') {
-      const controls = menu.querySelectorAll('a, button');
+      const controls = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'))
+        .filter(el => el.getClientRects().length > 0);
+      if (!controls.length) return;
       const first = controls[0];
       const last = controls[controls.length - 1];
       if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
@@ -79,7 +101,7 @@ function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', event => {
       const href = anchor.getAttribute('href') || '';
-      if (!href.startsWith('#')) return;
+      if (!href.startsWith('#') || anchor.classList.contains('skip-link')) return;
       const targetId = href.slice(1);
       if (!targetId) return;
       const target = document.getElementById(targetId);
@@ -94,7 +116,7 @@ function initSmoothScroll() {
 function initScrollAnimations() {
   const elements = document.querySelectorAll('[data-reveal]');
   if (!elements.length) return;
-  if (typeof IntersectionObserver === 'undefined') {
+  if (typeof IntersectionObserver === 'undefined' || prefersReducedMotion()) {
     elements.forEach(el => el.classList.add('in-view'));
     return;
   }
@@ -127,7 +149,6 @@ function initBackToTop() {
 }
 
 function initImageFallbacks() {
-  if (typeof attachImageFallback !== 'function') return;
   document.querySelectorAll('img[data-fallback]').forEach(attachImageFallback);
 }
 
@@ -156,7 +177,7 @@ function initFaqAccordion() {
 
 function initProductModalEsc() {
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeProductModal();
+    if (e.key === 'Escape' && typeof closeProductModal === 'function') closeProductModal();
   });
 }
 
@@ -172,6 +193,7 @@ function initActiveNav() {
     const isActive = target === current;
     a.classList.toggle('active', isActive);
     if (isActive) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
 }
 
