@@ -187,8 +187,10 @@ const PRODUCT_GALLERY = [
     fallback: PRODUCT_FALLBACK_IMAGE }
 ];
 
+const PRODUCTS_PER_PAGE = 8;
 let currentFilter = 'all';
 let currentQuery = '';
+let currentPage = 1;
 
 /* ---------------- Product cards ---------------- */
 function renderProductCard(product) {
@@ -233,20 +235,26 @@ function attachProductListeners(root) {
   root.querySelectorAll('.product-card-img').forEach(attachImageFallback);
 }
 
-function updateProductCount(count, filter, query) {
+function updateProductCount(count, filter, query, range) {
   const countEl = document.getElementById('product-count');
   if (!countEl) return;
-  const parts = [count === 1 ? '1 product' : count + ' products'];
+  let summary = 'Showing ' + (count === 1 ? '1 product' : count + ' products');
+  if (range && range.totalPages > 1) {
+    summary = 'Showing ' + range.start + '\u2013' + range.end + ' of ' + count + (count === 1 ? ' product' : ' products');
+  }
+  const parts = [summary];
   if (filter && filter !== 'all') parts.push('in ' + categoryLabel(filter));
   if (query && query.trim()) parts.push('matching "' + query.trim() + '"');
-  countEl.textContent = 'Showing ' + parts.join(' ');
+  countEl.textContent = parts.join(' ');
 }
 
-function updateCategoryUrl(filter) {
+function updateCategoryUrl(filter, page) {
   try {
     const url = new URL(window.location.href);
     if (filter && filter !== 'all') url.searchParams.set('category', filter);
     else url.searchParams.delete('category');
+    if (page && page > 1) url.searchParams.set('page', String(page));
+    else url.searchParams.delete('page');
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   } catch (error) {
     /* Ignore URL updates in environments that disallow them. */
@@ -256,6 +264,7 @@ function updateCategoryUrl(filter) {
 function resetProductFilters() {
   currentFilter = 'all';
   currentQuery = '';
+  currentPage = 1;
   const input = document.getElementById('product-search');
   if (input) input.value = '';
   const clear = document.getElementById('product-search-clear');
@@ -265,9 +274,63 @@ function resetProductFilters() {
     btn.classList.toggle('active', isAll);
     btn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
   });
-  updateCategoryUrl('all');
-  renderProductGrid('product-grid', { filter: 'all', query: '' });
+  updateCategoryUrl('all', 1);
+  renderProductGrid('product-grid', { filter: 'all', query: '', page: 1 });
   if (input) input.focus();
+}
+
+function scrollToProductControls() {
+  const target = document.getElementById('product-controls') || document.getElementById('product-list');
+  if (!target) return;
+  const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 76;
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight - 12);
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+
+function restorePaginationFocus(action) {
+  const nav = document.getElementById('product-pagination');
+  if (!nav) return;
+  let target = null;
+  if (action === 'prev') target = nav.querySelector('.pagination-prev:not([disabled])');
+  else if (action === 'next') target = nav.querySelector('.pagination-next:not([disabled])');
+  if (!target) target = nav.querySelector('.pagination-page[aria-current="page"]') || nav.querySelector('button:not([disabled])');
+  if (target) target.focus({ preventScroll: true });
+}
+
+function renderProductPagination(totalPages) {
+  const nav = document.getElementById('product-pagination');
+  if (!nav) return;
+  if (totalPages <= 1) {
+    nav.hidden = true;
+    nav.innerHTML = '';
+    return;
+  }
+  const pageButtons = [];
+  for (let page = 1; page <= totalPages; page++) {
+    const isCurrent = page === currentPage;
+    pageButtons.push(
+      '<button type="button" class="pagination-btn pagination-page' + (isCurrent ? ' is-active' : '') + '" data-page="' + page + '" data-page-action="page"' + (isCurrent ? ' aria-current="page"' : '') + ' aria-label="Page ' + page + '">' + page + '</button>'
+    );
+  }
+  nav.innerHTML = [
+    '<button type="button" class="pagination-btn pagination-prev" data-page="' + (currentPage - 1) + '" data-page-action="prev"' + (currentPage === 1 ? ' disabled' : '') + '>Previous</button>',
+    '<div class="pagination-pages">' + pageButtons.join('') + '</div>',
+    '<button type="button" class="pagination-btn pagination-next" data-page="' + (currentPage + 1) + '" data-page-action="next"' + (currentPage === totalPages ? ' disabled' : '') + '>Next</button>'
+  ].join('');
+  nav.hidden = false;
+  nav.querySelectorAll('button[data-page]').forEach(button => {
+    button.addEventListener('click', () => {
+      const targetPage = Number(button.dataset.page);
+      if (!targetPage || targetPage === currentPage || targetPage < 1 || targetPage > totalPages) return;
+      const action = button.dataset.pageAction || 'page';
+      currentPage = targetPage;
+      renderProductGrid('product-grid', { filter: currentFilter, query: currentQuery, page: currentPage });
+      updateCategoryUrl(currentFilter, currentPage);
+      restorePaginationFocus(action);
+      scrollToProductControls();
+    });
+  });
 }
 
 function renderProductGrid(containerId, options) {
@@ -276,6 +339,7 @@ function renderProductGrid(containerId, options) {
   const query = opts.query || '';
   const container = document.getElementById(containerId);
   if (!container) return [];
+  const isCatalog = containerId === 'product-grid';
   const q = query.trim().toLowerCase();
   const products = PRODUCTS
     .filter(product => (filter === 'all' || product.category === filter))
@@ -285,7 +349,20 @@ function renderProductGrid(containerId, options) {
         categoryLabel(product.category).toLowerCase().includes(q) ||
         product.description.toLowerCase().includes(q);
     });
-  if (!products.length) {
+  const total = products.length;
+  const totalPages = Math.max(1, Math.ceil(total / PRODUCTS_PER_PAGE));
+  let page = 1;
+  if (isCatalog) {
+    const requestedPage = opts.page != null ? Number(opts.page) : currentPage;
+    const safePage = Number.isFinite(requestedPage) && requestedPage > 0 ? Math.floor(requestedPage) : 1;
+    currentPage = Math.min(Math.max(1, safePage), totalPages);
+    page = currentPage;
+  }
+  const pageProducts = isCatalog
+    ? products.slice((page - 1) * PRODUCTS_PER_PAGE, page * PRODUCTS_PER_PAGE)
+    : products;
+
+  if (!total) {
     container.innerHTML = [
       '<div class="no-results">',
         '<span class="no-results-icon" aria-hidden="true"><i class="fas fa-search"></i></span>',
@@ -297,9 +374,14 @@ function renderProductGrid(containerId, options) {
     const resetButton = container.querySelector('.reset-filters-btn');
     if (resetButton) resetButton.addEventListener('click', resetProductFilters);
   } else {
-    container.innerHTML = products.map(renderProductCard).join('');
+    container.innerHTML = pageProducts.map(renderProductCard).join('');
   }
-  updateProductCount(products.length, filter, query);
+  if (isCatalog) renderProductPagination(totalPages);
+  updateProductCount(total, filter, query, isCatalog ? {
+    start: (page - 1) * PRODUCTS_PER_PAGE + 1,
+    end: Math.min(page * PRODUCTS_PER_PAGE, total),
+    totalPages: totalPages
+  } : null);
   attachProductListeners(container);
   return products;
 }
@@ -317,25 +399,34 @@ function initCategoryFilters() {
   const grid = document.getElementById('product-grid');
   if (!bar || !grid) return;
   const buttons = bar.querySelectorAll('.filter-btn');
-  const requested = new URLSearchParams(window.location.search).get('category') || 'all';
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get('category') || 'all';
   const initialFilter = (requested === 'all' || hasValidCategory(requested)) ? requested : 'all';
-  if (requested !== 'all' && initialFilter === 'all') updateCategoryUrl('all');
+  const requestedPageRaw = params.get('page');
+  const requestedPage = requestedPageRaw ? parseInt(requestedPageRaw, 10) : 1;
   currentFilter = initialFilter;
+  currentPage = Number.isFinite(requestedPage) && requestedPage > 1 ? requestedPage : 1;
   buttons.forEach(button => {
     button.classList.toggle('active', (button.dataset.categoryFilter || 'all') === initialFilter);
     button.setAttribute('aria-pressed', (button.dataset.categoryFilter || 'all') === initialFilter ? 'true' : 'false');
     button.addEventListener('click', () => {
       currentFilter = button.dataset.categoryFilter || 'all';
-      renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
+      currentPage = 1;
+      renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery, page: 1 });
       buttons.forEach(item => {
         const isActive = item === button;
         item.classList.toggle('active', isActive);
         item.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
-      updateCategoryUrl(currentFilter);
+      updateCategoryUrl(currentFilter, 1);
     });
   });
-  renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
+  renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery, page: currentPage });
+  const currentPageParam = new URLSearchParams(window.location.search).get('page');
+  const desiredPageParam = currentPage > 1 ? String(currentPage) : null;
+  if ((requested !== 'all' && initialFilter === 'all') || currentPageParam !== desiredPageParam) {
+    updateCategoryUrl(currentFilter, currentPage);
+  }
 }
 
 function initProductSearch() {
@@ -344,10 +435,13 @@ function initProductSearch() {
   const clear = document.getElementById('product-search-clear');
   const syncClear = () => { if (clear) clear.hidden = !input.value; };
   const applySearch = () => {
+    const pageChanged = currentPage !== 1 || new URLSearchParams(window.location.search).has('page');
     currentQuery = input.value;
+    currentPage = 1;
     syncClear();
     const grid = document.getElementById('product-grid');
-    if (grid) renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery });
+    if (grid) renderProductGrid(grid.id, { filter: currentFilter, query: currentQuery, page: 1 });
+    if (pageChanged) updateCategoryUrl(currentFilter, 1);
   };
   input.addEventListener('input', applySearch);
   if (clear) {

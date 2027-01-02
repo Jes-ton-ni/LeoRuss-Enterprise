@@ -314,6 +314,9 @@
   .filter-bar::-webkit-scrollbar { display: none; }
   .filter-btn { flex: 0 0 auto; white-space: nowrap; padding: 0 13px; font-size: 0.8rem; min-height: 40px; }
   .products-count { font-size: 0.8rem; padding-inline: 2px; }
+  .product-pagination { gap: 6px; margin-top: 26px; }
+  .pagination-btn { min-width: 42px; min-height: 42px; padding: 0 13px; font-size: 0.8rem; }
+  .pagination-pages { gap: 5px; }
   .no-results { padding: 36px 18px; }
 
   /* Product cards: two compact columns */
