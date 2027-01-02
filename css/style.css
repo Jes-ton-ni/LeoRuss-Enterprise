@@ -992,9 +992,9 @@ select:focus-visible {
 }
 .services-page .service-card-feature:hover .service-icon { background: var(--yellow); color: var(--deep); }
 .services-page .service-card-feature .service-tag {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #EAF5FD;
+  background: rgba(4, 34, 58, 0.38);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
   padding: 5px 11px;
 }
 .services-page .service-card-feature .service-card-actions {
@@ -1968,7 +1968,7 @@ select:focus-visible {
 .support-step-number {
   display: inline-block;
   margin-bottom: 10px;
-  color: var(--primary);
+  color: var(--deep);
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 700;

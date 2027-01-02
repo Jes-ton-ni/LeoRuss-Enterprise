@@ -2,16 +2,16 @@
 
 A modern, responsive, static business website for **Leoruss Water Treatment and Supply Services**, a one-stop shop for swimming pool chemicals, equipment, accessories, lighting, and fittings in Naga City, Camarines Sur.
 
-> Product and category imagery uses illustrative SVG graphics in the brand colors (`#398ACB`, `#07558D`, `#B8E3F8`, `#FFFFFF`, `#F4F8FB`, `#FFD229`). The homepage hero and About sections use free Pexels stock photos credited below. These are placeholders, not photos of actual Leoruss stock or projects — replace them when real photos are available.
+> Product and category imagery uses illustrative SVG graphics in the brand colors (`#398ACB`, `#07558D`, `#B8E3F8`, `#FFFFFF`, `#F4F8FB`, `#FFD229`). The homepage hero, About page, supporting social previews, and one gallery item use free Pexels stock photos credited below. These are placeholders, not photos of actual Leoruss stock or projects — replace them when real photos are available.
 
 ## Pages
 
 | File | Description |
 | --- | --- |
-| `index.html` | Home page — hero, product categories, featured products, about, product advice & support, why choose us, FAQ, contact highlights, footer |
+| `index.html` | Home page — hero, product categories, featured products, about, product advice & support, why choose us, FAQ, contact highlights, final call to action, footer |
 | `about.html` | About Us — company profile, product range by category, approach, customer support steps, why choose Leoruss, call to action |
 | `products.html` | Product catalog — category filters, search, result count, empty/reset states, product cards, product details modal, product gallery with lightbox |
-| `services.html` | Product advice & support — six guidance topics, related category links, inquiry links, scope note, call to action |
+| `services.html` | Product advice & support — chemical treatment feature panel plus five guidance cards, related category links, inquiry links, scope note, call to action |
 | `contact.html` | Contact — clickable Phone/Email/Facebook/Address cards, accessible inquiry form (prepares an email), Google Map with external directions link |
 
 ## Features
@@ -22,7 +22,8 @@ A modern, responsive, static business website for **Leoruss Water Treatment and 
 - **Product details modal** — larger product image, category, description, optional specifications (shown only when product data includes `specs`), price/inquiry badge, product-specific email inquiry link, and Facebook inquiry link. Includes focus trap, Escape to close, backdrop click, scroll lock, and focus restoration.
 - **Product gallery & lightbox** — captions, image counter, previous/next controls (buttons and arrow keys), Home/End keys, Escape, focus trap, scroll lock, and focus restoration.
 - **Safe product rendering** — product text is escaped before rendering (names, descriptions, categories, specs, prices, image paths/alt text); missing images fall back to the category illustration or branded fallback image; missing descriptions and prices fall back gracefully.
-- **Services guidance** — six existing topics (Chemical Treatment Advice, Pool Equipment Advice, Pool Lighting Solutions, Maintenance Support, Installation Guidance, Safety First) presented as equal-height cards with category and inquiry links. Copy distinguishes product advice/selection from installation or on-site work, which is confirmed only on request.
+- **Services guidance** — six existing topics (Chemical Treatment Advice, Pool Equipment Advice, Pool Lighting Solutions, Maintenance Support, Installation Guidance, Safety First) presented as a feature panel and supporting cards with category and inquiry links. Copy distinguishes product advice/selection from installation or on-site work, which is confirmed only on request.
+- **Header call to action** — labeled "Browse Products" across all pages (there is no cart or checkout). Button labels are icon-led without decorative arrows.
 - **Contact form (no backend)** — client-side validation for Full Name, Email, Phone (optional), Subject, and Message with inline errors, `aria-invalid`, and live status. On valid submit it prepares a `mailto:` email to `leorussbuilders2022@gmail.com` and opens the visitor's email app; the visitor must review and send the email. The site does not store submissions.
 - **Service inquiry prefill** — links such as `contact?subject=Pool%20Equipment%20Advice` pre-fill the Subject field.
 - **Clickable contact details** — tap-to-call (`tel:09435487503`), email (`mailto:`), Facebook page, and Google Maps address link in contact cards and footer.
@@ -79,7 +80,7 @@ The website is 100% static: no build step, no backend, and no server configurati
 
 ## Screenshots
 
-Page captures are saved in `screenshots/`:
+Page captures are saved in `screenshots/` (desktop captures are 1425 px wide inside a 1440 px viewport; mobile captures are 375 px wide):
 
 - `homepage-hero-desktop.png`, `homepage-desktop.jpg`, `homepage-hero-mobile.png`, `homepage-mobile.jpg`
 - `about-desktop.jpg`, `about-mobile.jpg`
@@ -92,8 +93,9 @@ Page captures are saved in `screenshots/`:
 - `assets/images/logo.svg` — horizontal Leoruss logo used in the header, drawer, and footer.
 - `assets/images/logo-mark.svg` — standalone vector icon used as the SVG favicon.
 - `assets/images/logo.jpg` — original artwork used as the vector reference and Apple touch icon.
-- `assets/images/home-hero-pool.jpg` — stock photo of a swimming pool (not a Leoruss project); used on the homepage hero, About page supporting image, and social preview. Source: Pexels photo 8134748, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real project photo when available.
-- `assets/images/home-about-pool.jpg` — stock photo of a residential pool (not a Leoruss project); used on the homepage About section, product gallery, and social preview. Source: Pexels photo 33404118, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real business or installation photo when available.
+- `assets/images/home-hero-pool.jpg` — stock photo of a swimming pool (not a Leoruss project); used on the homepage hero, homepage JSON-LD, and the Products page social preview. Source: Pexels photo 8134748, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real project photo when available.
+- `assets/images/home-about-pool.jpg` — stock photo of a residential pool (not a Leoruss project); used on the homepage About section and the Contact/Services social previews. Source: Pexels photo 33404118, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real business or installation photo when available.
+- `assets/images/pool-setting.jpg` — stock photo of a sunny pool deck overlooking the sea (not a Leoruss project); used on the About page supporting image, About page social preview, and the Products gallery item "Pool Setting Inspiration". Source: Pexels photo 261327, used under the [Pexels License](https://www.pexels.com/license/). Replace with a real business or installation photo when available.
 - `assets/images/products/*.svg` — labelled illustrative graphics for pool chemicals, LED lights, cleaning accessories, equipment, and fittings. Placeholders, not photos of actual stock.
 - `assets/images/categories/*.svg` — illustrative graphics for the five product categories.
 - `assets/images/image-fallback.svg` — branded placeholder used automatically when a photo or illustration fails to load.
@@ -111,7 +113,7 @@ Inquiries and orders are handled through Facebook, email, or phone. There is no 
 
 ## Information and assets still needed from the business
 
-- Real photos of the storefront, interior, staff, stock, and completed pool projects (to replace the two Pexels stock photos and illustrative SVGs).
+- Real photos of the storefront, interior, staff, stock, and completed pool projects (to replace the three Pexels stock photos and illustrative SVGs).
 - Confirmed product specifications, variants, packaging sizes, and current stock details for each catalog item (only add verified values to the `specs` field).
 - Confirmed pricing or a decision to keep all items inquiry-based.
 - Confirmed pickup, delivery, and payment methods/coverage.
